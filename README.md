@@ -107,7 +107,7 @@
     SELECT id,name,email,age FROM user;
     
     -- (to see unique data of columns)
-    SELECT DISTINCT age FROM user;
+    SELECT DISTINCT followers FROM user;
     
     -- (to see all data) 
     SELECT*FROM user;
