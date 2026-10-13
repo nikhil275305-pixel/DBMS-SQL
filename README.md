@@ -25,3 +25,32 @@
     following INT DEFAULT 0,
     CONSTRAINT age_check CHECK (age >= 13) 
     );
+
+// Q. --> PRIMARY KEY & FOREIGN KEY AND VISUALISATION WITH ER DIAGRAM.
+
+<img width="470" height="506" alt="image" src="https://github.com/user-attachments/assets/0a7f62aa-af77-4dba-99ab-7e096ef80533" />
+
+
+    CREATE DATABASE IF NOT EXISTS instagram;
+
+    USE instagram;
+
+    CREATE TABLE IF NOT EXISTS user(
+    id INT PRIMARY KEY,
+    age INT,
+    name VARCHAR(30) NOT NULL,
+    email VARCHAR(50) UNIQUE,
+    followers INT DEFAULT 0,
+    following INT DEFAULT 0,
+    CONSTRAINT age_check CHECK (age >= 13) 
+    );
+
+    CREATE TABLE post(
+    Id INT PRIMARY KEY,
+    content VARCHAR(100),
+    user_id INT,
+    FOREIGN KEY (user_id) REFERENCES user(id)
+    );
+
+
+    
