@@ -112,5 +112,40 @@
     -- (to see all data) 
     SELECT*FROM user;
 
+//Q. --> WHERE CLAUSE (TO DEFINE SOME CONDITIONS ON TABLE).
 
+    CREATE DATABASE IF NOT EXISTS instagram;
+    
+    USE instagram;
+    
+    CREATE TABLE IF NOT EXISTS user(
+    id INT PRIMARY KEY,
+    age INT,
+    name VARCHAR(30) NOT NULL,
+    email VARCHAR(50) UNIQUE,
+    followers INT DEFAULT 0,
+    following INT DEFAULT 0,
+    CONSTRAINT age_check CHECK (age >= 13) 
+    );
+    
+    INSERT INTO user
+    (id,age,name,email,followers,following)
+    VALUES
+    (1,14,"adam","adam@yahoo.in",123,145),
+    (2,15,"bob","bob123@gmail.com",200,200),
+    (3,16,"casey","casey@email.com",300,306),
+    (4,17,"donald","donald@gmail.com",200,105);
+    
+    
+    -- (where clause)
+    SELECT * FROM user
+    WHERE followers >= 200;
+    
+    SELECT name,followers
+    FROM user
+    WHERE followers >= 200;
+    
+    SELECT name,age
+    FROM user
+    WHERE age < 15;
     
