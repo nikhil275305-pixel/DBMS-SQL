@@ -104,10 +104,12 @@
     (4,17,"donald","donald@gmail.com",200,105);
     
     -- (to see some specific column's data)
-    SELECT id,name,email,age FROM user;
+    SELECT id,name,email,age 
+    FROM user;
     
     -- (to see unique data of columns)
-    SELECT DISTINCT followers FROM user;
+    SELECT DISTINCT followers 
+    FROM user;
     
     -- (to see all data) 
     SELECT*FROM user;
@@ -138,7 +140,8 @@
     
     
     -- (where clause)
-    SELECT * FROM user
+    SELECT * 
+    FROM user
     WHERE followers >= 200;
     
     SELECT name,followers
@@ -174,7 +177,8 @@
     (4,17,"donald","donald@gmail.com",200,105);
     
     -- (operators)
-    SELECT name,age FROM user
+    SELECT name,age 
+    FROM user
     WHERE age + 1 = 18;
     
     SELECT name,age,followers
@@ -325,3 +329,54 @@
     
     SELECT avg(age)
     FROM user;
+
+//Q. --> GROUP BY CLAUSE (TO GROUP ROWS THAT SHARE THE SAME VALUES OF COLUMN'S DATA).
+
+    CREATE DATABASE IF NOT EXISTS instagram;
+    
+    USE instagram;
+    
+    CREATE TABLE IF NOT EXISTS user(
+    id INT PRIMARY KEY,
+    age INT,
+    name VARCHAR(30) NOT NULL,
+    email VARCHAR(50) UNIQUE,
+    followers INT DEFAULT 0,
+    following INT DEFAULT 0,
+    CONSTRAINT age_check CHECK (age >= 13) 
+    );
+    
+    INSERT INTO user
+    (id,age,name,email,followers,following)
+    VALUES
+    (1,14,"adam","adam@yahoo.in",123,145),
+    (2,15,"bob","bob123@gmail.com",200,200),
+    (3,16,"casey","casey@email.com",300,306),
+    (4,17,"donald","donald@gmail.com",200,105);
+    
+    INSERT INTO user
+    (id,age,name,email,followers,following)
+    VALUES
+    (5,14,"sonu","sonu@gmail.com",534,300),
+    (6,17,"zayn","zyan@gmail.com",10000,1000);
+    
+    -- (group by clause)
+    SELECT age   # only made group not done any work
+    FROM user
+    GROUP BY age;
+    
+    SELECT count(id) # made group and done counting work
+    FROM user
+    GROUP BY age;
+    
+    SELECT age,count(id)
+    FROM user
+    GROUP BY age;
+    
+    SELECT age, count(age)
+    FROM user
+    GROUP BY age;
+    
+    SELECT age, max(followers)
+    FROM user
+    GROUP BY age;
