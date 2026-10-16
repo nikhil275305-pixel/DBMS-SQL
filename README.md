@@ -719,3 +719,109 @@ Insert following data in the table :
     SELECT *
     FROM teacher;
 
+// Q. --> 2
+
+Qs: Create a table to store student info (roll_no, name, city, marks).
+
+Insert following data in the table :
+
+110, "adam", "Delhi", 76
+
+108, "bob", "Mumbai", 65
+
+124, "casey", "Pune", 94
+
+112, "duke", "Pune", 80
+
+    CREATE DATABASE IF NOT EXISTS college;
+    
+    USE college;
+    
+    CREATE TABLE IF NOT EXISTS student(
+    roll_no INT,
+    name VARCHAR(50),
+    city VARCHAR(50),
+    marks INT
+    );
+    
+    INSERT INTO student
+    (roll_no,name,city,marks)
+    VALUES
+    (110,"adam","Delhi",76),
+    (108,"bob","Mumbai",65),
+    (124,"casey","Pune",94),
+    (112,"duke","Pune",80);
+
+. Select all students who scored 75+
+
+. Find names of all cities where students are from
+
+. Find the maximum marks of students from each city
+
+. Find the average of the class
+
+· Add a new column grade, assign grade such that :
+
+   marks > 80, grade = O
+
+   marks 70-80, grade = A
+
+   marks 60-70, grade = B
+
+    CREATE DATABASE IF NOT EXISTS college;
+
+    USE college;
+    
+    CREATE TABLE IF NOT EXISTS student(
+    roll_no INT,
+    name VARCHAR(50),
+    city VARCHAR(50),
+    marks INT
+    );
+    
+    INSERT INTO student
+    (roll_no,name,city,marks)
+    VALUES
+    (110,"adam","Delhi",76),
+    (108,"bob","Mumbai",65),
+    (124,"casey","Pune",94),
+    (112,"duke","Pune",80);
+    
+    SELECT roll_no,name,marks
+    FROM student
+    WHERE marks > 75;
+    
+    SELECT DISTINCT city FROM student;
+    
+    -- SELECT city
+    -- FROM student
+    -- GROUP BY city;
+    
+    SELECT city, max(marks)
+    FROM student
+    GROUP BY city;
+    
+    SELECT avg(marks)
+    FROM student;
+    
+    ALTER TABLE student
+    ADD COLUMN grade VARCHAR(2);
+    
+    UPDATE student
+    SET grade = "O"
+    WHERE marks > 80;
+    
+    UPDATE student
+    SET grade = "A"
+    WHERE marks BETWEEN 70 AND 80;
+    
+    UPDATE student
+    SET grade = "B"
+    WHERE marks BETWEEN 60 AND 70;
+    
+    SET SQL_SAFE_UPDATES = 0;
+    
+    SELECT *
+    FROM student;
+
+
