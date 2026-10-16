@@ -626,3 +626,96 @@
     
     -- (truncate Query)
     TRUNCATE TABLE user;
+
+
+----------------------------PRACTICE QUESTIONS--------------------------------
+
+// Q. --> 1
+
+Qs : Create a database for your college.
+
+Create a table named Teacher to store (id, name, subject, salary)
+Insert following data in the table :
+
+23, "ajay", "math", 50,000
+
+47, "bharat", "english", 60,000
+
+18, "chetan", "chemistry", 45,000
+
+9, "divya", "physics", 75,000
+
+
+    CREATE DATABASE IF NOT EXISTS college;
+    
+    USE college;
+    
+    CREATE TABLE IF NOT EXISTS teacher(
+    id INT PRIMARY KEY,
+    name VARCHAR(30),
+    subject VARCHAR(50),
+    salary INT
+    );
+    
+    INSERT INTO  teacher
+    (id,name,subject,salary)
+    VALUES
+    (23,"ajay","math",50000),
+    (47,"bharat","english",60000),
+    (18,"chetan","chemistry",45000),
+    (9,"divya","physics",75000);
+    
+    SELECT *
+    FROM teacher;
+
+
+. Select teachers whose salary is more than 55K
+
+. Rename the salary column of teacher table to ctc
+
+. Update salary of all teachers by giving them an increment of 25%
+
+. Add a new column for teachers called city. The default city should be "Gurgaon"
+
+. Delete the salary column for teacher table    
+
+    CREATE DATABASE IF NOT EXISTS college;
+    
+    USE college;
+    
+    CREATE TABLE IF NOT EXISTS teacher(
+    id INT PRIMARY KEY,
+    name VARCHAR(30),
+    subject VARCHAR(50),
+    salary INT
+    );
+    
+    INSERT INTO  teacher
+    (id,name,subject,salary)
+    VALUES
+    (23,"ajay","math",50000),
+    (47,"bharat","english",60000),
+    (18,"chetan","chemistry",45000),
+    (9,"divya","physics",75000);
+    
+    ALTER TABLE teacher
+    DROP COLUMN ctc;
+    
+    ALTER TABLE teacher
+    ADD COLUMN city VARCHAR(50) DEFAULT "Gurgaon";
+    
+    UPDATE teacher 
+    SET ctc = ctc + ctc*0.25;
+    
+    SET SQL_SAFE_UPDATES = 0;
+    
+    ALTER TABLE teacher
+    CHANGE COLUMN salary ctc INT;
+    
+    SELECT id, name, salary
+    FROM teacher
+    WHERE salary > 55000;
+    
+    SELECT *
+    FROM teacher;
+
