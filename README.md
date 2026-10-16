@@ -416,3 +416,213 @@
     FROM user
     GROUP BY age
     HAVING max(followers) > 200;
+
+//Q. --> GENERAL ORDER OF COMMANDS (CLAUSES) IN SQL.
+    
+    CREATE DATABASE IF NOT EXISTS instagram;
+    
+    USE instagram;
+    
+    CREATE TABLE IF NOT EXISTS user(
+    id INT PRIMARY KEY,
+    age INT,
+    name VARCHAR(30) NOT NULL,
+    email VARCHAR(50) UNIQUE,
+    followers INT DEFAULT 0,
+    following INT DEFAULT 0,
+    CONSTRAINT age_check CHECK (age >= 13) 
+    );
+    
+    INSERT INTO user
+    (id,age,name,email,followers,following)
+    VALUES
+    (1,14,"adam","adam@yahoo.in",123,145),
+    (2,15,"bob","bob123@gmail.com",200,200),
+    (3,16,"casey","casey@email.com",300,306),
+    (4,17,"donald","donald@gmail.com",200,105);
+    
+    INSERT INTO user
+    (id,age,name,email,followers,following)
+    VALUES
+    (5,14,"sonu","sonu@gmail.com",534,300),
+    (6,17,"zayn","zyan@gmail.com",10000,1000);
+    
+    
+    -- (general order for Query)
+    SELECT age, max(followers)
+    FROM user
+    WHERE age > 13
+    GROUP BY age
+    HAVING max(followers) > 200
+    ORDER BY age;
+
+------------------------------------TABLE QUERIES-------------------------------------------
+
+
+//Q. --> UPDATE QUERY (TO UPDATE EXISTING ROWS IN A TABLE).   
+
+    CREATE DATABASE IF NOT EXISTS instagram;
+    
+    USE instagram;
+    
+    CREATE TABLE IF NOT EXISTS user(
+    id INT PRIMARY KEY,
+    age INT,
+    name VARCHAR(30) NOT NULL,
+    email VARCHAR(50) UNIQUE,
+    followers INT DEFAULT 0,
+    following INT DEFAULT 0,
+    CONSTRAINT age_check CHECK (age >= 13) 
+    );
+    
+    INSERT INTO user
+    (id,age,name,email,followers,following)
+    VALUES
+    (1,14,"adam","adam@yahoo.in",123,145),
+    (2,15,"bob","bob123@gmail.com",200,200),
+    (3,16,"casey","casey@email.com",300,306),
+    (4,17,"donald","donald@gmail.com",200,105);
+    
+    INSERT INTO user
+    (id,age,name,email,followers,following)
+    VALUES
+    (5,14,"sonu","sonu@gmail.com",534,300),
+    (6,17,"zayn","zyan@gmail.com",10000,1000);
+    
+    -- (update Query)
+    UPDATE user
+    SET followers = 600
+    WHERE age = 14;
+    
+    SET SQL_SAFE_UPDATES = 0;   # to handle error of update query
+
+//Q. --> DELETE QUERY (TO DELETE EXISTING ROWS IN A TBALE).
+
+    CREATE DATABASE IF NOT EXISTS instagram;
+    
+    USE instagram;
+    
+    CREATE TABLE IF NOT EXISTS user(
+    id INT PRIMARY KEY,
+    age INT,
+    name VARCHAR(30) NOT NULL,
+    email VARCHAR(50) UNIQUE,
+    followers INT DEFAULT 0,
+    following INT DEFAULT 0,
+    CONSTRAINT age_check CHECK (age >= 13) 
+    );
+    
+    INSERT INTO user
+    (id,age,name,email,followers,following)
+    VALUES
+    (1,14,"adam","adam@yahoo.in",123,145),
+    (2,15,"bob","bob123@gmail.com",200,200),
+    (3,16,"casey","casey@email.com",300,306),
+    (4,17,"donald","donald@gmail.com",200,105);
+    
+    INSERT INTO user
+    (id,age,name,email,followers,following)
+    VALUES
+    (5,14,"sonu","sonu@gmail.com",534,300),
+    (6,17,"zayn","zyan@gmail.com",10000,1000);
+    
+    -- (delete Query)
+    DELETE FROM user
+    WHERE age = 17;
+    
+    DELETE FROM user;   # to delete all data from the table
+
+//Q. --> ALTER QUERY (TO CHANGE SCHEMA OF THE TABLE).
+
+    CREATE DATABASE IF NOT EXISTS instagram;
+    
+    USE instagram;
+    
+    CREATE TABLE IF NOT EXISTS user(
+    id INT PRIMARY KEY,
+    age INT,
+    name VARCHAR(30) NOT NULL,
+    email VARCHAR(50) UNIQUE,
+    followers INT DEFAULT 0,
+    following INT DEFAULT 0,
+    CONSTRAINT age_check CHECK (age >= 13) 
+    );
+    
+    INSERT INTO user
+    (id,age,name,email,followers,following)
+    VALUES
+    (1,14,"adam","adam@yahoo.in",123,145),
+    (2,15,"bob","bob123@gmail.com",200,200),
+    (3,16,"casey","casey@email.com",300,306),
+    (4,17,"donald","donald@gmail.com",200,105);
+    
+    INSERT INTO user
+    (id,age,name,email,followers,following)
+    VALUES
+    (5,14,"sonu","sonu@gmail.com",534,300),
+    (6,17,"zayn","zyan@gmail.com",10000,1000);
+    
+    -- (alter Query)
+    ALTER TABLE user    # to add a new column in the table
+    ADD COLUMN city VARCHAR(25) DEFAULT "Delhi"; 
+    
+    ALTER TABLE user    # to delete a column from the table
+    DROP COLUMN age;
+    
+    ALTER TABLE user    # to change the name of the table
+    RENAME TO instaUser;
+    
+    ALTER TABLE instaUser   # to change the name of the column
+    CHANGE COLUMN city site VARCHAR(25) DEFAULT "CP road"; 
+    
+    ALTER TABLE instaUser   # to modify datatype/constraint of column
+    MODIFY followers INT DEFAULT 5;
+    
+    INSERT INTO instaUser
+    (id,name,email,followers,following)
+    VALUES
+    (7,"saurav","saurav@gmail.com",534,300);
+    
+    INSERT INTO instaUser
+    (id,name,email,following)
+    VALUES
+    (8,"nazim","nazim@gmail.com",1000);
+    
+    -- SELECT *     # after changing the name of the table 
+    -- FROM user;   # it gives error
+    
+    SELECT *     # we have to write new changed name here
+    FROM instaUser;
+
+//Q. --> TRUNCATE QUERY (TO DELETE TABLE'S DATA).
+
+    CREATE DATABASE IF NOT EXISTS instagram;
+    
+    USE instagram;
+    
+    CREATE TABLE IF NOT EXISTS user(
+    id INT PRIMARY KEY,
+    age INT,
+    name VARCHAR(30) NOT NULL,
+    email VARCHAR(50) UNIQUE,
+    followers INT DEFAULT 0,
+    following INT DEFAULT 0,
+    CONSTRAINT age_check CHECK (age >= 13) 
+    );
+    
+    INSERT INTO user
+    (id,age,name,email,followers,following)
+    VALUES
+    (1,14,"adam","adam@yahoo.in",123,145),
+    (2,15,"bob","bob123@gmail.com",200,200),
+    (3,16,"casey","casey@email.com",300,306),
+    (4,17,"donald","donald@gmail.com",200,105);
+    
+    INSERT INTO user
+    (id,age,name,email,followers,following)
+    VALUES
+    (5,14,"sonu","sonu@gmail.com",534,300),
+    (6,17,"zayn","zyan@gmail.com",10000,1000);
+    
+    -- (truncate Query)
+    TRUNCATE TABLE user;
