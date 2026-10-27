@@ -899,3 +899,47 @@ Insert following data in the table :
     FROM project p
     INNER JOIN employee e
     WHERE p.empID = e.id;
+
+
+//Q.4 --> SELECT OUT ALL THE EMPLOYEES ID'S AND CONTACT DETAILS WHO HAVE BEEN WORKING FROM JAIPUR WITH CLIENT'S NAME WORKING IN HYDRABAD.
+
+
+//Q.5 --> FETCH OUT EACH PROJECT ALLOCATED TO EACH EMPLOYEE.
+
+//Q.6 --> LIST OUT ALL THE PROJECT ALONG WITH THE EMPLOYEE'S NAME AND THEIR RESPECTIVE ALLOCATED EMAIL ID.
+
+//Q.7 --> LIST OUT ALL THE COMBINATIONS POSSIBLE FOR THE EMPLOYEE'S NAME AND PROJECTS THAT CAN EXISTS.
+
+----------------------------------------------------SET OPERATIONS--------------------------------------------------------
+
+//Q.8 --> LIST OUT ALL THE EMPLOYEE IN THE COMPANY.
+
+//Q.9 --> LIST OUT ALL THE EMPLOYESS IN ALL DEPARTMENTS WHO WORKS AS SALESMAN.
+
+//Q.10 --> LIST OUT ALL THE EMPLOYE WORKING IN DEPARTMENT 1 BUT NOT IN DEPARTMENT 2.
+
+-----------------------------------------------------SUB QUERIES-----------------------------------------------------------
+
+---------------WHERE CLAUSE SAME TABLE---------------
+//Q. --> SELECT EMPLOYEE AGE > 30.
+
+-------------WHERE CLAUSE DIFFERENT TABLE-------------
+//Q.11 --> GIVE EMPLOYEE DETAILS WORKING IN MORE THAN 1 PROJECT.
+
+---------------SINGLE VALUE SUB QUERY-----------------
+//Q.12 --> SELECT MAX AGE PERSON WHOSE FIRST NAME HAS 'A'.
+
+//Q.13 --> GIVE EMPLOYEE DETAILS HAVING AGE > AUG(AGE).
+
+---------------CO-RELATED SUB QUERIES------------------
+//Q.14 --> FIND 3RD OLDEST EMPLOYEE.
+
+------------------------------------------------------VIEW IN SQL------------------------------------------------------------
+
+//Q. --> CREATING A VIEW.
+
+//Q. --> VIEWING A VIEW.
+
+//Q. --> ALTERING THE VIEW.
+
+//Q. --> DROPING THE VIEW.
