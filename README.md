@@ -630,7 +630,7 @@
 
 ----------------------------PRACTICE QUESTIONS--------------------------------
 
-// Q. --> 1
+// Q.1 --> 
 
 Qs : Create a database for your college.
 
@@ -719,7 +719,7 @@ Insert following data in the table :
     SELECT *
     FROM teacher;
 
-// Q. --> 2
+// Q.2 --> 
 
 Qs: Create a table to store student info (roll_no, name, city, marks).
 
@@ -825,3 +825,77 @@ Insert following data in the table :
     FROM student;
 
 
+--------------------------------------------DBMS BY BABBAR------------------------------------------------
+
+
+---------------------------------------------JOINS IN SQL-------------------------------------------------
+
+//Q.3 --> ENLIST ALL EMPLOYEES ID'S, NAMES ALONG WITH THE PROJET ALLOCATED TO THEM.
+
+    CREATE DATABASE temp;
+    
+    USE temp;
+    
+    CREATE TABLE employee(
+    id INT PRIMARY KEY,
+    f_name VARCHAR(30),
+    l_name VARCHAR(30),
+    age INT,
+    emailID VARCHAR(50),
+    phone_no INT,
+    city VARCHAR(50)
+    );
+    
+    INSERT INTO employee
+    (id,f_name,l_name,age,emailID,phone_no,city)
+    VALUES
+    (1,"Aman","Proto",32,"aman@gmail.com",898,"Delhi"),
+    (2,"Yagya","Narayan",44,"yagay@gmail.com",222,"Palam"),
+    (3,"Rahul","BD",22,"rahul@gmail.com",444,"Kolkata"),
+    (4,"Jain","Harmit",31,"jain@gmail.com",666,"Raipur"),
+    (5,"PK","Pandey",21,"pk@gmail.com",555,"Jaipur");
+    
+    CREATE TABLE project(
+    id INT PRIMARY KEY,
+    empID INT,
+    name VARCHAR(50),
+    start_date DATE,
+    clientID INT,
+    FOREIGN KEY (empID) REFERENCES employee (id)
+    );
+    
+    INSERT INTO project
+    (id,empID,name,start_date,clientID)
+    VALUES
+    (1,1,"A",'2021-04-21',3),
+    (2,2,"B",'2021-03-12',1),
+    (3,3,"C",'2021-01-16',5),
+    (4,3,"D",'2021-04-27',2),
+    (5,5,"E",'2021-05-01',4);
+    
+    CREATE TABLE client(
+    id INT PRIMARY KEY,
+    f_name VARCHAR(30),
+    l_name VARCHAR(30),
+    age INT,
+    emailID VARCHAR(50),
+    phone_no INT,
+    city VARCHAR(50),
+    empID INT,
+    FOREIGN KEY (empID) REFERENCES employee (id)
+    );
+    
+    INSERT INTO client 
+    (id,f_name,l_name,age,emailID,phone_no,city,empID)
+    VALUES
+    (1,'Mac','Rogers',47,'mac@hotmail.com',333,'Kolkata',3),
+    (2,'Max','Poirier',27,'max@gmail.com',222,'Kolkata',3),
+    (3,'Peter','Jain',24,'peter@abc.com',111,'Delhi',1),
+    (4,'Sushant','Aggarwal',23,'sushant@yahoo.com',45454,'Hydrabad',5),
+    (5,'Pratap','Singh',36,'p@xyz.com',77767,'Mumbai',2);
+
+    -- (INNER JOIN )
+    SELECT e.id,e.f_name,e.l_name,p.name
+    FROM project p
+    INNER JOIN employee e
+    WHERE p.empID = e.id;
