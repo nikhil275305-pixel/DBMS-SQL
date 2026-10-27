@@ -921,17 +921,21 @@ Insert following data in the table :
 -----------------------------------------------------SUB QUERIES-----------------------------------------------------------
 
 ---------------WHERE CLAUSE SAME TABLE---------------
+
 //Q. --> SELECT EMPLOYEE AGE > 30.
 
 -------------WHERE CLAUSE DIFFERENT TABLE-------------
+
 //Q.11 --> GIVE EMPLOYEE DETAILS WORKING IN MORE THAN 1 PROJECT.
 
 ---------------SINGLE VALUE SUB QUERY-----------------
+
 //Q.12 --> SELECT MAX AGE PERSON WHOSE FIRST NAME HAS 'A'.
 
 //Q.13 --> GIVE EMPLOYEE DETAILS HAVING AGE > AUG(AGE).
 
 ---------------CO-RELATED SUB QUERIES------------------
+
 //Q.14 --> FIND 3RD OLDEST EMPLOYEE.
 
 ------------------------------------------------------VIEW IN SQL------------------------------------------------------------
