@@ -1286,13 +1286,21 @@ Insert following data in the table :
     SELECT e.f_name,e.l_name,p.id, p.name FROM employee e
     CROSS JOIN project p;
 
+//Q.8 --> CAN WE USE JOINS W/O USING JOIN KEYWORD?
+
+    -- YES using comma(,) & WHERE with common atributes
+    
+    -- for Q.3 INSTEAD OF INNER JOIN the syntax is
+    SELECT e.id, e.f_name, e.l_name, p.id, p.name 
+    FROM employee e, project p 
+    WHERE e.id=p.empID;
 ----------------------------------------------------SET OPERATIONS--------------------------------------------------------
 
-//Q.8 --> LIST OUT ALL THE EMPLOYEE IN THE COMPANY.
+//Q.9 --> LIST OUT ALL THE EMPLOYEE IN THE COMPANY.
 
-//Q.9 --> LIST OUT ALL THE EMPLOYESS IN ALL DEPARTMENTS WHO WORKS AS SALESMAN.
+//Q.10 --> LIST OUT ALL THE EMPLOYESS IN ALL DEPARTMENTS WHO WORKS AS SALESMAN.
 
-//Q.10 --> LIST OUT ALL THE EMPLOYE WORKING IN DEPARTMENT 1 BUT NOT IN DEPARTMENT 2.
+//Q.11 --> LIST OUT ALL THE EMPLOYE WORKING IN DEPARTMENT 1 BUT NOT IN DEPARTMENT 2.
 
 -----------------------------------------------------SUB QUERIES-----------------------------------------------------------
 
@@ -1302,17 +1310,17 @@ Insert following data in the table :
 
 -------------WHERE CLAUSE DIFFERENT TABLE-------------
 
-//Q.11 --> GIVE EMPLOYEE DETAILS WORKING IN MORE THAN 1 PROJECT.
+//Q.12 --> GIVE EMPLOYEE DETAILS WORKING IN MORE THAN 1 PROJECT.
 
 ---------------SINGLE VALUE SUB QUERY-----------------
 
-//Q.12 --> SELECT MAX AGE PERSON WHOSE FIRST NAME HAS 'A'.
+//Q.13 --> SELECT MAX AGE PERSON WHOSE FIRST NAME HAS 'A'.
 
-//Q.13 --> GIVE EMPLOYEE DETAILS HAVING AGE > AUG(AGE).
+//Q.14 --> GIVE EMPLOYEE DETAILS HAVING AGE > AUG(AGE).
 
 ---------------CO-RELATED SUB QUERIES------------------
 
-//Q.14 --> FIND 3RD OLDEST EMPLOYEE.
+//Q.15 --> FIND 3RD OLDEST EMPLOYEE.
 
 ------------------------------------------------------VIEW IN SQL------------------------------------------------------------
 
