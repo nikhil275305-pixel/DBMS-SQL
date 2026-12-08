@@ -830,6 +830,110 @@ Insert following data in the table :
 
 ---------------------------------------------JOINS IN SQL-------------------------------------------------
 
+// Q. --> JOINS IN SQL.
+
+    CREATE DATABASE temp;
+    
+    USE temp;
+    
+    CREATE TABLE employee(
+    id INT PRIMARY KEY,
+    f_name VARCHAR(30),
+    l_name VARCHAR(30),
+    age INT,
+    emailID VARCHAR(50),
+    phone_no INT,
+    city VARCHAR(50)
+    );
+    
+    INSERT INTO employee
+    (id,f_name,l_name,age,emailID,phone_no,city)
+    VALUES
+    (1,"Aman","Proto",32,"aman@gmail.com",898,"Delhi"),
+    (2,"Yagya","Narayan",44,"yagay@gmail.com",222,"Palam"),
+    (3,"Rahul","BD",22,"rahul@gmail.com",444,"Kolkata"),
+    (4,"Jain","Harmit",31,"jain@gmail.com",666,"Raipur"),
+    (5,"PK","Pandey",21,"pk@gmail.com",555,"Jaipur");
+    
+    CREATE TABLE project(
+    id INT PRIMARY KEY,
+    empID INT,
+    name VARCHAR(50),
+    start_date DATE,
+    clientID INT,
+    FOREIGN KEY (empID) REFERENCES employee (id)
+    );
+    
+    INSERT INTO project
+    (id,empID,name,start_date,clientID)
+    VALUES
+    (1,1,"A",'2021-04-21',3),
+    (2,2,"B",'2021-03-12',1),
+    (3,3,"C",'2021-01-16',5),
+    (4,3,"D",'2021-04-27',2),
+    (5,5,"E",'2021-05-01',4);
+    
+    CREATE TABLE client(
+    id INT PRIMARY KEY,
+    f_name VARCHAR(30),
+    l_name VARCHAR(30),
+    age INT,
+    emailID VARCHAR(50),
+    phone_no INT,
+    city VARCHAR(50),
+    empID INT,
+    FOREIGN KEY (empID) REFERENCES employee (id)
+    );
+    
+    INSERT INTO client 
+    (id,f_name,l_name,age,emailID,phone_no,city,empID)
+    VALUES
+    (1,'Mac','Rogers',47,'mac@hotmail.com',333,'Kolkata',3),
+    (2,'Max','Poirier',27,'max@gmail.com',222,'Kolkata',3),
+    (3,'Peter','Jain',24,'peter@abc.com',111,'Delhi',1),
+    (4,'Sushant','Aggarwal',23,'sushant@yahoo.com',45454,'Hydrabad',5),
+    (5,'Pratap','Singh',36,'p@xyz.com',77767,'Mumbai',2);
+
+
+    -- CONSIDERING employee TABLE AS LEFT TABLE AND  project, client TABLE AS RIGHT TABLE.
+    
+    -- (inner join - 1)
+    SELECT e.id,e.f_name,e.l_name,p.name
+    FROM employee e
+    INNER JOIN project p
+    ON e.id = p.empID;
+    
+    -- (inner join - 2)
+    SELECT e.id,e.f_name,e.l_name,p.name
+    FROM employee e
+    INNER JOIN project p
+    WHERE e.id = p.empID;
+    
+    -- (left join)
+    SELECT e.*,p.* FROM employee e
+    LEFT JOIN project p
+    ON p.empID = e.id;
+    
+    -- (right join)
+    SELECT e.id,e.f_name,p.id,p.name FROM employee AS e
+    RIGHT JOIN project AS p
+    ON p.empID = e.id;
+    
+    -- (full join)
+    SELECT * FROM employee e
+    LEFT JOIN project p
+    ON e.id = p.empID
+    UNION 
+    SELECT * FROM employee e
+    RIGHT JOIN project p
+    ON e.id = p.empID;
+    
+    -- (self join)
+    SELECT * FROM employee e1
+    INNER JOIN employee e2
+    ON e1.id = e2.id;
+    
+    
 //Q.3 --> ENLIST ALL EMPLOYEES ID'S, NAMES ALONG WITH THE PROJET ALLOCATED TO THEM.
 
     CREATE DATABASE temp;
@@ -903,12 +1007,284 @@ Insert following data in the table :
 
 //Q.4 --> SELECT OUT ALL THE EMPLOYEES ID'S AND CONTACT DETAILS WHO HAVE BEEN WORKING FROM JAIPUR WITH CLIENT'S NAME WORKING IN HYDRABAD.
 
+    CREATE DATABASE temp;
+    
+    USE temp;
+    
+    CREATE TABLE employee(
+    id INT PRIMARY KEY,
+    f_name VARCHAR(30),
+    l_name VARCHAR(30),
+    age INT,
+    emailID VARCHAR(50),
+    phone_no INT,
+    city VARCHAR(50)
+    );
+    
+    INSERT INTO employee
+    (id,f_name,l_name,age,emailID,phone_no,city)
+    VALUES
+    (1,"Aman","Proto",32,"aman@gmail.com",898,"Delhi"),
+    (2,"Yagya","Narayan",44,"yagay@gmail.com",222,"Palam"),
+    (3,"Rahul","BD",22,"rahul@gmail.com",444,"Kolkata"),
+    (4,"Jain","Harmit",31,"jain@gmail.com",666,"Raipur"),
+    (5,"PK","Pandey",21,"pk@gmail.com",555,"Jaipur");
+    
+    CREATE TABLE project(
+    id INT PRIMARY KEY,
+    empID INT,
+    name VARCHAR(50),
+    start_date DATE,
+    clientID INT,
+    FOREIGN KEY (empID) REFERENCES employee (id)
+    );
+    
+    INSERT INTO project
+    (id,empID,name,start_date,clientID)
+    VALUES
+    (1,1,"A",'2021-04-21',3),
+    (2,2,"B",'2021-03-12',1),
+    (3,3,"C",'2021-01-16',5),
+    (4,3,"D",'2021-04-27',2),
+    (5,5,"E",'2021-05-01',4);
+    
+    CREATE TABLE client(
+    id INT PRIMARY KEY,
+    f_name VARCHAR(30),
+    l_name VARCHAR(30),
+    age INT,
+    emailID VARCHAR(50),
+    phone_no INT,
+    city VARCHAR(50),
+    empID INT,
+    FOREIGN KEY (empID) REFERENCES employee (id)
+    );
+    
+    INSERT INTO client 
+    (id,f_name,l_name,age,emailID,phone_no,city,empID)
+    VALUES
+    (1,'Mac','Rogers',47,'mac@hotmail.com',333,'Kolkata',3),
+    (2,'Max','Poirier',27,'max@gmail.com',222,'Kolkata',3),
+    (3,'Peter','Jain',24,'peter@abc.com',111,'Delhi',1),
+    (4,'Sushant','Aggarwal',23,'sushant@yahoo.com',45454,'Hydrabad',5),
+    (5,'Pratap','Singh',36,'p@xyz.com',77767,'Mumbai',2);
+    
+    
+    -- (empID, emp_contact_details, emp_city_jaipur, client_name,nclient_city_hydrabad)    
+    SELECT e.id,e.emailID,e.phone_no,e.city,c.f_name,c.l_name,c.city FROM employee e
+    INNER JOIN client c
+    ON e.id = c.empID
+    WHERE e.city = 'Jaipur' AND c.city = 'Hydrabad';
+
 
 //Q.5 --> FETCH OUT EACH PROJECT ALLOCATED TO EACH EMPLOYEE.
 
+    CREATE DATABASE temp;
+    
+    USE temp;
+    
+    CREATE TABLE employee(
+    id INT PRIMARY KEY,
+    f_name VARCHAR(30),
+    l_name VARCHAR(30),
+    age INT,
+    emailID VARCHAR(50),
+    phone_no INT,
+    city VARCHAR(50)
+    );
+    
+    INSERT INTO employee
+    (id,f_name,l_name,age,emailID,phone_no,city)
+    VALUES
+    (1,"Aman","Proto",32,"aman@gmail.com",898,"Delhi"),
+    (2,"Yagya","Narayan",44,"yagay@gmail.com",222,"Palam"),
+    (3,"Rahul","BD",22,"rahul@gmail.com",444,"Kolkata"),
+    (4,"Jain","Harmit",31,"jain@gmail.com",666,"Raipur"),
+    (5,"PK","Pandey",21,"pk@gmail.com",555,"Jaipur");
+    
+    CREATE TABLE project(
+    id INT PRIMARY KEY,
+    empID INT,
+    name VARCHAR(50),
+    start_date DATE,
+    clientID INT,
+    FOREIGN KEY (empID) REFERENCES employee (id)
+    );
+    
+    INSERT INTO project
+    (id,empID,name,start_date,clientID)
+    VALUES
+    (1,1,"A",'2021-04-21',3),
+    (2,2,"B",'2021-03-12',1),
+    (3,3,"C",'2021-01-16',5),
+    (4,3,"D",'2021-04-27',2),
+    (5,5,"E",'2021-05-01',4);
+    
+    CREATE TABLE client(
+    id INT PRIMARY KEY,
+    f_name VARCHAR(30),
+    l_name VARCHAR(30),
+    age INT,
+    emailID VARCHAR(50),
+    phone_no INT,
+    city VARCHAR(50),
+    empID INT,
+    FOREIGN KEY (empID) REFERENCES employee (id)
+    );
+    
+    INSERT INTO client 
+    (id,f_name,l_name,age,emailID,phone_no,city,empID)
+    VALUES
+    (1,'Mac','Rogers',47,'mac@hotmail.com',333,'Kolkata',3),
+    (2,'Max','Poirier',27,'max@gmail.com',222,'Kolkata',3),
+    (3,'Peter','Jain',24,'peter@abc.com',111,'Delhi',1),
+    (4,'Sushant','Aggarwal',23,'sushant@yahoo.com',45454,'Hydrabad',5),
+    (5,'Pratap','Singh',36,'p@xyz.com',77767,'Mumbai',2);
+    
+    
+    -- each project, coressponding to each emp
+    SELECT * FROM employee e
+    LEFT JOIN project p
+    ON p.empID = e.id;
+
 //Q.6 --> LIST OUT ALL THE PROJECT ALONG WITH THE EMPLOYEE'S NAME AND THEIR RESPECTIVE ALLOCATED EMAIL ID.
 
+    CREATE DATABASE temp;
+    
+    USE temp;
+    
+    CREATE TABLE employee(
+    id INT PRIMARY KEY,
+    f_name VARCHAR(30),
+    l_name VARCHAR(30),
+    age INT,
+    emailID VARCHAR(50),
+    phone_no INT,
+    city VARCHAR(50)
+    );
+    
+    INSERT INTO employee
+    (id,f_name,l_name,age,emailID,phone_no,city)
+    VALUES
+    (1,"Aman","Proto",32,"aman@gmail.com",898,"Delhi"),
+    (2,"Yagya","Narayan",44,"yagay@gmail.com",222,"Palam"),
+    (3,"Rahul","BD",22,"rahul@gmail.com",444,"Kolkata"),
+    (4,"Jain","Harmit",31,"jain@gmail.com",666,"Raipur"),
+    (5,"PK","Pandey",21,"pk@gmail.com",555,"Jaipur");
+    
+    CREATE TABLE project(
+    id INT PRIMARY KEY,
+    empID INT,
+    name VARCHAR(50),
+    start_date DATE,
+    clientID INT,
+    FOREIGN KEY (empID) REFERENCES employee (id)
+    );
+    
+    INSERT INTO project
+    (id,empID,name,start_date,clientID)
+    VALUES
+    (1,1,"A",'2021-04-21',3),
+    (2,2,"B",'2021-03-12',1),
+    (3,3,"C",'2021-01-16',5),
+    (4,3,"D",'2021-04-27',2),
+    (5,5,"E",'2021-05-01',4);
+    
+    CREATE TABLE client(
+    id INT PRIMARY KEY,
+    f_name VARCHAR(30),
+    l_name VARCHAR(30),
+    age INT,
+    emailID VARCHAR(50),
+    phone_no INT,
+    city VARCHAR(50),
+    empID INT,
+    FOREIGN KEY (empID) REFERENCES employee (id)
+    );
+    
+    INSERT INTO client 
+    (id,f_name,l_name,age,emailID,phone_no,city,empID)
+    VALUES
+    (1,'Mac','Rogers',47,'mac@hotmail.com',333,'Kolkata',3),
+    (2,'Max','Poirier',27,'max@gmail.com',222,'Kolkata',3),
+    (3,'Peter','Jain',24,'peter@abc.com',111,'Delhi',1),
+    (4,'Sushant','Aggarwal',23,'sushant@yahoo.com',45454,'Hydrabad',5),
+    (5,'Pratap','Singh',36,'p@xyz.com',77767,'Mumbai',2);
+    
+    
+    -- all project, corresponding emp_name, emp_emlID 
+    SELECT p.id, p.name, e.f_name, e.l_name, e.emailID FROM employee e
+    RIGHT JOIN project p
+    ON e.id = p.empID;
+
 //Q.7 --> LIST OUT ALL THE COMBINATIONS POSSIBLE FOR THE EMPLOYEE'S NAME AND PROJECTS THAT CAN EXISTS.
+
+    CREATE DATABASE temp;
+    
+    USE temp;
+    
+    CREATE TABLE employee(
+    id INT PRIMARY KEY,
+    f_name VARCHAR(30),
+    l_name VARCHAR(30),
+    age INT,
+    emailID VARCHAR(50),
+    phone_no INT,
+    city VARCHAR(50)
+    );
+    
+    INSERT INTO employee
+    (id,f_name,l_name,age,emailID,phone_no,city)
+    VALUES
+    (1,"Aman","Proto",32,"aman@gmail.com",898,"Delhi"),
+    (2,"Yagya","Narayan",44,"yagay@gmail.com",222,"Palam"),
+    (3,"Rahul","BD",22,"rahul@gmail.com",444,"Kolkata"),
+    (4,"Jain","Harmit",31,"jain@gmail.com",666,"Raipur"),
+    (5,"PK","Pandey",21,"pk@gmail.com",555,"Jaipur");
+    
+    CREATE TABLE project(
+    id INT PRIMARY KEY,
+    empID INT,
+    name VARCHAR(50),
+    start_date DATE,
+    clientID INT,
+    FOREIGN KEY (empID) REFERENCES employee (id)
+    );
+    
+    INSERT INTO project
+    (id,empID,name,start_date,clientID)
+    VALUES
+    (1,1,"A",'2021-04-21',3),
+    (2,2,"B",'2021-03-12',1),
+    (3,3,"C",'2021-01-16',5),
+    (4,3,"D",'2021-04-27',2),
+    (5,5,"E",'2021-05-01',4);
+    
+    CREATE TABLE client(
+    id INT PRIMARY KEY,
+    f_name VARCHAR(30),
+    l_name VARCHAR(30),
+    age INT,
+    emailID VARCHAR(50),
+    phone_no INT,
+    city VARCHAR(50),
+    empID INT,
+    FOREIGN KEY (empID) REFERENCES employee (id)
+    );
+    
+    INSERT INTO client 
+    (id,f_name,l_name,age,emailID,phone_no,city,empID)
+    VALUES
+    (1,'Mac','Rogers',47,'mac@hotmail.com',333,'Kolkata',3),
+    (2,'Max','Poirier',27,'max@gmail.com',222,'Kolkata',3),
+    (3,'Peter','Jain',24,'peter@abc.com',111,'Delhi',1),
+    (4,'Sushant','Aggarwal',23,'sushant@yahoo.com',45454,'Hydrabad',5),
+    (5,'Pratap','Singh',36,'p@xyz.com',77767,'Mumbai',2);
+    
+    
+    -- all possible combinations of emp_name and project that can exist
+    SELECT e.f_name,e.l_name,p.id, p.name FROM employee e
+    CROSS JOIN project p;
 
 ----------------------------------------------------SET OPERATIONS--------------------------------------------------------
 
