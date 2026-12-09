@@ -1466,10 +1466,10 @@ Q. --> SET OPERATIONS IN SQL { UNION, INTERSECT", MINUS" }.
     (6,'F','marketing'),
     (7,'G','salesman');
 
--- all emply who work in all deptmnts
-SELECT d1.* FROM dept1 d1
-INNER JOIN dept2 
-using (empID);
+    -- all emply who work in all deptmnts
+    SELECT d1.* FROM dept1 d1
+    INNER JOIN dept2 
+    using (empID);
 
 //Q.12 --> LIST OUT ALL THE EMPLOYE WORKING IN DEPARTMENT 1 BUT NOT IN DEPARTMENT 2.
 
