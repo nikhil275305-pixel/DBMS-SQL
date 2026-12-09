@@ -830,7 +830,9 @@ Insert following data in the table :
 
 ---------------------------------------------JOINS IN SQL-------------------------------------------------
 
-// Q. --> JOINS IN SQL.
+// Q. --> JOINS IN SQL { INNER JOIN, LEFT JOIN, RIGHT JOIN, FULL JOIN", SELF JOIN" }.    
+
+====> { " --> MEANS EMULATED }
 
     CREATE DATABASE temp;
     
@@ -919,7 +921,7 @@ Insert following data in the table :
     RIGHT JOIN project AS p
     ON p.empID = e.id;
     
-    -- (full join)
+    -- (full join) --> (EMULATED BY LEFT JOIN AND RIGHT JOIN)
     SELECT * FROM employee e
     LEFT JOIN project p
     ON e.id = p.empID
@@ -928,7 +930,7 @@ Insert following data in the table :
     RIGHT JOIN project p
     ON e.id = p.empID;
     
-    -- (self join)
+    -- (self join) --> (EMULATED BY INNER JOIN)
     SELECT * FROM employee e1
     INNER JOIN employee e2
     ON e1.id = e2.id;
@@ -1288,7 +1290,7 @@ Insert following data in the table :
 
 //Q.8 --> CAN WE USE JOINS W/O USING JOIN KEYWORD?
 
-    -- YES using comma(,) & WHERE with common atributes
+    -- YES, using comma(,) and WHERE with common atributes
     
     -- for Q.3 INSTEAD OF INNER JOIN the syntax is
     SELECT e.id, e.f_name, e.l_name, p.id, p.name 
@@ -1296,11 +1298,217 @@ Insert following data in the table :
     WHERE e.id=p.empID;
 ----------------------------------------------------SET OPERATIONS--------------------------------------------------------
 
+Q. --> SET OPERATIONS IN SQL { UNION, INTERSECT", MINUS" }.  
+
+====> { " --> MEANS EMULATED }
+
+    CREATE DATABASE temp;
+    
+    USE temp;
+    
+    CREATE TABLE dept1(
+    empID int PRIMARY KEY,
+    name VARCHAR (20),
+    role  VARCHAR (50)
+    );
+    
+    CREATE TABLE dept2(
+    empID int PRIMARY KEY,
+    name VARCHAR (20),
+    role VARCHAR (50)
+    );
+    
+    INSERT INTO dept1
+    (empID,name,role)
+    VALUES
+    (1,'A','engineer'),
+    (2,'B','salesman'),
+    (3,'C','manager'),
+    (4,'D','saleaman'),
+    (5,'E','engineer');
+    
+    INSERT INTO dept2
+    (empID,name,role)
+    VALUES
+    (3,'C','manager'),
+    (6,'F','marketing'),
+    (7,'G','salesman');
+    
+    select* FROM dept2;
+    
+    -- (union)
+    SELECT * FROM dept1
+    UNION
+    SELECT * FROM dept2;
+    
+    -- (intersect) --> (EMULATED BY INNER JOIN)
+    SELECT * FROM dept1
+    INNER JOIN dept2
+    using (empID);
+    
+    -- (minus) --> (EMULATED BY LEFT JOIN)
+    SELECT * FROM dept1 d1
+    LEFT JOIN dept2 d2
+    ON d1.empID = d2.empID
+    WHERE  d2.empID IS NULL;
+
 //Q.9 --> LIST OUT ALL THE EMPLOYEE IN THE COMPANY.
+
+    CREATE DATABASE temp;
+    
+    USE temp;
+    
+    CREATE TABLE dept1(
+    empID int PRIMARY KEY,
+    name VARCHAR (20),
+    role  VARCHAR (50)
+    );
+    
+    CREATE TABLE dept2(
+    empID int PRIMARY KEY,
+    name VARCHAR (20),
+    role VARCHAR (50)
+    );
+    
+    INSERT INTO dept1
+    (empID,name,role)
+    VALUES
+    (1,'A','engineer'),
+    (2,'B','salesman'),
+    (3,'C','manager'),
+    (4,'D','saleaman'),
+    (5,'E','engineer');
+    
+    INSERT INTO dept2
+    (empID,name,role)
+    VALUES
+    (3,'C','manager'),
+    (6,'F','marketing'),
+    (7,'G','salesman');
+    
+    -- all employee in cmpny
+    SELECT * FROM dept1
+    UNION 
+    SELECT * FROM dept2;
 
 //Q.10 --> LIST OUT ALL THE EMPLOYESS IN ALL DEPARTMENTS WHO WORKS AS SALESMAN.
 
-//Q.11 --> LIST OUT ALL THE EMPLOYE WORKING IN DEPARTMENT 1 BUT NOT IN DEPARTMENT 2.
+    CREATE DATABASE temp;
+    
+    USE temp;
+    
+    CREATE TABLE dept1(
+    empID int PRIMARY KEY,
+    name VARCHAR (20),
+    role  VARCHAR (50)
+    );
+    
+    CREATE TABLE dept2(
+    empID int PRIMARY KEY,
+    name VARCHAR (20),
+    role VARCHAR (50)
+    );
+    
+    INSERT INTO dept1
+    (empID,name,role)
+    VALUES
+    (1,'A','engineer'),
+    (2,'B','salesman'),
+    (3,'C','manager'),
+    (4,'D','salesman'),
+    (5,'E','engineer');
+    
+    INSERT INTO dept2
+    (empID,name,role)
+    VALUES
+    (3,'C','manager'),
+    (6,'F','marketing'),
+    (7,'G','salesman');
+    
+    -- all emply in all dept as salesman
+    SELECT * FROM dept1
+    WHERE role = 'salesman'
+    UNION 
+    SELECT * FROM dept2
+    WHERE role = 'salesman';
+
+//Q.11 --> LIST OUT ALL THE EMPLOYESS WHO WORK IN ALL DEPARTMENTS.
+
+    CREATE DATABASE temp;
+    
+    USE temp;
+    
+    CREATE TABLE dept1(
+    empID int PRIMARY KEY,
+    name VARCHAR (20),
+    role  VARCHAR (50)
+    );
+    
+    CREATE TABLE dept2(
+    empID int PRIMARY KEY,
+    name VARCHAR (20),
+    role VARCHAR (50)
+    );
+    
+    INSERT INTO dept1
+    (empID,name,role)
+    VALUES
+    (1,'A','engineer'),
+    (2,'B','salesman'),
+    (3,'C','manager'),
+    (4,'D','salesman'),
+    (5,'E','engineer');
+    
+    INSERT INTO dept2
+    (empID,name,role)
+    VALUES
+    (3,'C','manager'),
+    (6,'F','marketing'),
+    (7,'G','salesman');
+
+-- all emply who work in all deptmnts
+SELECT d1.* FROM dept1 d1
+INNER JOIN dept2 
+using (empID);
+
+//Q.12 --> LIST OUT ALL THE EMPLOYE WORKING IN DEPARTMENT 1 BUT NOT IN DEPARTMENT 2.
+
+    CREATE DATABASE temp;
+    
+    USE temp;
+    
+    CREATE TABLE dept1(
+    empID int PRIMARY KEY,
+    name VARCHAR (20),
+    role  VARCHAR (50)
+    );
+    
+    CREATE TABLE dept2(
+    empID int PRIMARY KEY,
+    name VARCHAR (20),
+    role VARCHAR (50)
+    );
+    
+    INSERT INTO dept1
+    (empID,name,role)
+    VALUES
+    (1,'A','engineer'),
+    (2,'B','salesman'),
+    (3,'C','manager'),
+    (4,'D','salesman'),
+    (5,'E','engineer');
+    
+    INSERT INTO dept2
+    (empID,name,role)
+    VALUES
+    (3,'C','manager'),
+    (6,'F','marketing'),
+    (7,'G','salesman');
+    
+    -- all emply in dept1 but not in dept2
+    SELECT d1.* FROM dept1 d1
+    LEFT JOIN dept2 d2
+    using (empID) WHERE d2.empID IS NULL;
 
 -----------------------------------------------------SUB QUERIES-----------------------------------------------------------
 
@@ -1310,17 +1518,17 @@ Insert following data in the table :
 
 -------------WHERE CLAUSE DIFFERENT TABLE-------------
 
-//Q.12 --> GIVE EMPLOYEE DETAILS WORKING IN MORE THAN 1 PROJECT.
+//Q.13 --> GIVE EMPLOYEE DETAILS WORKING IN MORE THAN 1 PROJECT.
 
 ---------------SINGLE VALUE SUB QUERY-----------------
 
-//Q.13 --> SELECT MAX AGE PERSON WHOSE FIRST NAME HAS 'A'.
+//Q.14 --> SELECT MAX AGE PERSON WHOSE FIRST NAME HAS 'A'.
 
-//Q.14 --> GIVE EMPLOYEE DETAILS HAVING AGE > AUG(AGE).
+//Q.15 --> GIVE EMPLOYEE DETAILS HAVING AGE > AUG(AGE).
 
 ---------------CO-RELATED SUB QUERIES------------------
 
-//Q.15 --> FIND 3RD OLDEST EMPLOYEE.
+//Q.16 --> FIND 3RD OLDEST EMPLOYEE.
 
 ------------------------------------------------------VIEW IN SQL------------------------------------------------------------
 
