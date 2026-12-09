@@ -1288,7 +1288,7 @@ Insert following data in the table :
     SELECT e.f_name,e.l_name,p.id, p.name FROM employee e
     CROSS JOIN project p;
 
-//Q.8 --> CAN WE USE JOINS W/O USING JOIN KEYWORD?
+//Q.8 --> CAN WE USE JOINS W/O USING 'JOIN' KEYWORD?
 
     -- YES, using comma(,) and WHERE with common atributes
     
