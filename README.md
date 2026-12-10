@@ -1529,21 +1529,38 @@ client Table
 
 ---------------WHERE CLAUSE SAME TABLE---------------
 
-//Q. --> SELECT EMPLOYEE AGE > 30.
+//Q.13 --> SELECT EMPLOYEE AGE > 30.
+
+    -- employee with age > 30
+    SELECT * FROM employee WHERE age IN (SELECT age FROM employee WHERE age > 30);
 
 -------------WHERE CLAUSE DIFFERENT TABLE-------------
 
-//Q.13 --> GIVE EMPLOYEE DETAILS WORKING IN MORE THAN 1 PROJECT.
+//Q.14 --> GIVE EMPLOYEE DETAILS WORKING IN MORE THAN 1 PROJECT.
+
+    -- employee detail working in more than 1 project
+    SELECT * FROM employee WHERE id IN (              # faced  difficulty to solve 
+    SELECT empID FROM project GROUP BY empID HAVING count(empID) > 1);
 
 ---------------SINGLE VALUE SUB QUERY-----------------
 
-//Q.14 --> SELECT MAX AGE PERSON WHOSE FIRST NAME HAS 'A'.
+//Q.15 --> SELECT MAX AGE PERSON WHOSE FIRST NAME HAS 'A'.
+    
+    SELECT max(age) FROM employee WHERE age IN (      # had trouble solving this 
+    SELECT age FROM employee WHERE f_name LIKE "%a%");
 
-//Q.15 --> GIVE EMPLOYEE DETAILS HAVING AGE > AUG(AGE).
+//Q.16 --> GIVE EMPLOYEE DETAILS HAVING AGE > AUG(AGE).
+
+    -- emplys having age > avg(age)
+    SELECT * FROM employee WHERE age > ( SELECT avg(age) FROM employee );
 
 ---------------CO-RELATED SUB QUERIES------------------
 
-//Q.16 --> FIND 3RD OLDEST EMPLOYEE.
+//Q.17 --> FIND 3RD OLDEST EMPLOYEE.
+
+    -- 3rd oldest emply
+    SELECT * FROM employee  e1 WHERE 3 = (            # faced  difficulty to to understand the soln
+    SELECT count(age) FROM employee e2 WHERE e2.age >= e1.age );
 
 ------------------------------------------------------VIEW IN SQL------------------------------------------------------------
 
