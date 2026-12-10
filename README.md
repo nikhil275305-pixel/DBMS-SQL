@@ -1574,8 +1574,23 @@ client Table
 
 //Q. --> CREATING A VIEW.
 
-//Q. --> VIEWING A VIEW.
+    -- view creation
+    CREATE VIEW custom_view AS SELECT f_name, age FROM employee; 
+
+//Q. --> VIEWING FROM VIEW.
+
+    -- viewing from view
+    SELECT * FROM custom_view;
 
 //Q. --> ALTERING THE VIEW.
 
+    -- altering the view 
+    ALTER VIEW custom_view AS SELECT f_name, l_name, age FROM employee;
+
 //Q. --> DROPING THE VIEW.
+
+    -- droping a view
+    DROP VIEW custom_view;
+    
+    -- for good practice 
+    DROP VIEW IF EXISTS custom_view;
