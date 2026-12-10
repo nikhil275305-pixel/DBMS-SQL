@@ -1298,6 +1298,7 @@ Insert following data in the table :
     WHERE e.id=p.empID;
 ----------------------------------------------------SET OPERATIONS--------------------------------------------------------
 
+
 Q. --> SET OPERATIONS IN SQL { UNION, INTERSECT", MINUS" }.  
 
 ====> { " --> MEANS EMULATED }
@@ -1510,6 +1511,9 @@ Q. --> SET OPERATIONS IN SQL { UNION, INTERSECT", MINUS" }.
     LEFT JOIN dept2 d2
     using (empID) WHERE d2.empID IS NULL;
 
+<img width="940" height="370" alt="image" src="https://github.com/user-attachments/assets/e92b4d66-d159-44ba-b2af-f792ddcb9370" />
+
+
 -----------------------------------------------------SUB QUERIES-----------------------------------------------------------
 
 employee Table
@@ -1561,6 +1565,10 @@ client Table
     -- 3rd oldest emply
     SELECT * FROM employee  e1 WHERE 3 = (            # faced  difficulty to to understand the soln
     SELECT count(age) FROM employee e2 WHERE e2.age >= e1.age );
+
+
+<img width="932" height="276" alt="image" src="https://github.com/user-attachments/assets/7b6e0949-3b08-468f-b05b-272e10e59b40" />
+
 
 ------------------------------------------------------VIEW IN SQL------------------------------------------------------------
 
