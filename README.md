@@ -1512,8 +1512,16 @@ Q. --> SET OPERATIONS IN SQL { UNION, INTERSECT", MINUS" }.
 
 -----------------------------------------------------SUB QUERIES-----------------------------------------------------------
 
+employee Table
+
 <img width="526" height="160" alt="image" src="https://github.com/user-attachments/assets/1f3ef016-e97d-42ae-810c-9dab068475b3" />
+
+project Table
+
 <img width="331" height="157" alt="image" src="https://github.com/user-attachments/assets/6d75fbe9-9a28-427b-a08c-9fc750c24107" />
+
+client Table
+
 <img width="336" height="162" alt="image" src="https://github.com/user-attachments/assets/d4fff4a0-4399-4aa0-b907-4bfc0a649b6f" />
 
 
