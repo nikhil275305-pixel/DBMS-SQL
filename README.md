@@ -1628,13 +1628,11 @@ client Table
 
 -- Q-9. Write an SQL query to print the FIRST_NAME from Worker table after replacing 'a' with
 
--- Q—10. Write an SQL query to print the FIRST_NAME and LAST_NAME from Worker table into a single column 
--- COMPLETE_NAME, space char should separate them.
+-- Q—10. Write an SQL query to print the FIRST_NAME and LAST_NAME from Worker table into a single column COMPLETE_NAME, space char should separate them.
 
 -- Q-11. Write an SQL query to print alt Worker details from the Worker table order by FIRST NAME Ascending.
 
--- Q-12. Write an SQL query to print all Worker details from the Worker table order by
--- FIRST_NAME Ascending and DEPARTMENT Descending.
+-- Q-12. Write an SQL query to print all Worker details from the Worker table order by FIRST_NAME Ascending and DEPARTMENT Descending.
 
 -- Q-13. Write an SQL query to print details for Workers with the first name as "Vipul" and "Satish" from Worker table.
 
