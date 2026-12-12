@@ -1596,8 +1596,29 @@ client Table
     DROP VIEW IF EXISTS custom_view;
 
 
+-------------------------------------------------------SQL FUNCTIONS-------------------------------------------------------------------
 
----------------------------------------------COMMON SQL QUERIS FOR INTERVIEWS (TOP 50 QUE + 1)-----------------------------------------------------
+SQL functions are grouped into categories based on how they process data—ranging from single-row scalar operations to multi-row aggregate and window calculations. Because there are hundreds of functions across different database engines (like MySQL, PostgreSQL, SQL Server, and Oracle), they are best understood by their core functional categories.
+
+<img width="841" height="321" alt="image" src="https://github.com/user-attachments/assets/4a0a7c2a-2832-4060-b2ce-4472c44e8bca" />
+
+<img width="866" height="417" alt="image" src="https://github.com/user-attachments/assets/8fd5d53d-d397-4092-8f40-b2d272dcd56d" />
+
+<img width="860" height="468" alt="image" src="https://github.com/user-attachments/assets/5b9e8feb-01e7-458e-b712-3ac4c6ef326e" />
+
+<img width="845" height="411" alt="image" src="https://github.com/user-attachments/assets/029013b7-e0b9-4ecb-adbc-0326c1dcc6c1" />
+
+<img width="867" height="356" alt="image" src="https://github.com/user-attachments/assets/e2e20520-4d48-42a8-b6f3-7529be71a91d" />
+
+<img width="858" height="377" alt="image" src="https://github.com/user-attachments/assets/297319ea-f591-4f21-8776-154c556b3ce6" />
+
+For deeper vendor-specific lists, consult the official[ Microsoft SQL Server Function Reference](https://learn.microsoft.com/en-us/sql/t-sql/functions/functions?view=sql-server-ver17) or the [W3Schools SQL Function Guide](https://www.w3schools.com/sql/sql_ref_sqlserver.asp).
+
+<img width="855" height="607" alt="image" src="https://github.com/user-attachments/assets/04f089e1-2664-4b19-8831-68a66cc5ff8a" />    
+
+
+
+---------------------------------------------COMMON SQL QUERIS FOR INTERVIEWS (TOP 50 QUE + 1)------------------------------------------------
 
 -----------------DATABASE NAME --> ORG-----------------
 
@@ -1714,129 +1735,4 @@ client Table
 
 
 
-
-SQL functions are grouped into categories based on how they process data—ranging from single-row scalar operations to multi-row aggregate and window calculations. Because there are hundreds of functions across different database engines (like MySQL, PostgreSQL, SQL Server, and Oracle), they are best understood by their core functional categories.
-
-1. Aggregate Functions
-
-Aggregate functions compute a single summary value from a set of rows, often used alongside GROUP BY.
-
-• COUNT(). Returns the total number of rows or non-null values.
-
-• SUM(). Calculates the total sum of a numeric column.
-
-• AVG(). Returns the average value of a numeric group.
-
-• MIN() / MAX(). Finds the lowest or highest value in a set.
-
-
-
-
-
-
-2. Window (Analytic) Functions
-
-Window functions perform calculations across a set of table rows related to the current row without collapsing them into a single output row.
-
-• ROW_NUMBER(). Assigns a unique sequential integer to each row within a partition.
-
-• RANK() / DENSE_RANK(). Assigns a rank to each row based on order, either leaving gaps for ties (RANK) or keeping numbers consecutive (DENSE_RANK).
-
-• LEAD() / LAG(). Accesses data from a subsequent or preceding row without needing a self-join.
-
-• NTILE(). Distributes rows into a specified number of roughly equal buckets.
-
-
-
-
-
-
-3. String (Character) Functions
-
-String functions manipulate, format, and extract information from text data.
-
-• CONCAT() / CONCAT_WS(). Joins two or more strings together, optionally with a separator.
-
-• SUBSTRING() / SUBSTR(). Extracts a specific portion of a text string.
-
-• UPPER() / LOWER(). Converts all characters in a string to uppercase or lowercase.
-
-• TRIM() / LTRIM() / RTRIM(). Removes leading, trailing, or both types of whitespace from a string.
-
-• LENGTH() / LEN(). Returns the number of characters in a string.
-
-• REPLACE(). Swaps all occurrences of a specified substring with a new substring.
-
-
-
-
-
-
-4. Numeric (Math) Functions
-
-Numeric functions perform mathematical operations on numeric inputs and return numeric values.
-
-• ROUND(). Rounds a number to a specified number of decimal places.
-
-• CEILING() / CEIL(). Rounds a number up to the nearest integer.
-
-• FLOOR(). Rounds a number down to the nearest integer.
-
-• ABS(). Returns the absolute (positive) value of a number.
-
-• POWER() / SQRT(). Raises a number to a specified power or finds its square root.
-
-• MOD(). Returns the remainder of a division operation.
-
-
-
-
-
-
-5. Date and Time Functions
-
-Date functions retrieve, format, and calculate intervals between date and time values.
-
-• NOW() / GETDATE() / SYSDATE. Returns the current system date and time (syntax varies by database).
-
-• DATEADD() / ADDDATE(). Adds a specific time or date interval to a given date.
-
-• DATEDIFF(). Calculates the difference between two dates.
-
-• EXTRACT() / DATEPART(). Pulls out a single part of a date, such as the year, month, or day.
-
-
-
-
-
-
-6. Conversion and Conditional Functions
-
-These functions handle data type transformations and null/conditional logic.
-
-• CAST() / CONVERT(). Changes a value from one data type to another (e.g., text to integer).
-
-• COALESCE(). Evaluates arguments in order and returns the first non-null value.
-
-• NULLIF(). Returns NULL if two expressions are equal; otherwise, it returns the first expression.
-
-• CASE / IIF(). Evaluates conditions and returns a result when the first condition is met.
-
-
-
-For deeper vendor-specific lists, consult the official Microsoft SQL Server Function Reference or the W3Schools SQL Function Guide.
-
-<img width="841" height="321" alt="image" src="https://github.com/user-attachments/assets/4a0a7c2a-2832-4060-b2ce-4472c44e8bca" />
-
-<img width="866" height="417" alt="image" src="https://github.com/user-attachments/assets/8fd5d53d-d397-4092-8f40-b2d272dcd56d" />
-
-<img width="860" height="468" alt="image" src="https://github.com/user-attachments/assets/5b9e8feb-01e7-458e-b712-3ac4c6ef326e" />
-
-<img width="845" height="411" alt="image" src="https://github.com/user-attachments/assets/029013b7-e0b9-4ecb-adbc-0326c1dcc6c1" />
-
-<img width="867" height="356" alt="image" src="https://github.com/user-attachments/assets/e2e20520-4d48-42a8-b6f3-7529be71a91d" />
-
-<img width="858" height="377" alt="image" src="https://github.com/user-attachments/assets/297319ea-f591-4f21-8776-154c556b3ce6" />
-
-<img width="855" height="607" alt="image" src="https://github.com/user-attachments/assets/04f089e1-2664-4b19-8831-68a66cc5ff8a" />
 
