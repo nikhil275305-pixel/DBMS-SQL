@@ -1,4 +1,4 @@
-# DBMS-SQL
+## DBMS-SQL
 // Q. --> CREATION OF DATABASE & TABLE (WITHOUT CONSTRAINTS) IN MYSQL USING SQL.
 
     CREATE DATABASE instagram;
@@ -1626,31 +1626,31 @@ For deeper vendor-specific lists, consult the official[ Microsoft SQL Server Fun
 <img width="765" height="325" alt="image" src="https://github.com/user-attachments/assets/3207aaeb-116a-42f2-9ab8-0a56409561eb" />
 
 
-# 1. Aggregate Functions
+# 1. AGGREGATE FUNCTIONS
    
 --> COUNT() — 
 
-Use case: Count how many employees work in each department.
+USE CASE: COUNT HOW MANY EMPLOYEES WORK IN EACH DEPARTMENT.
 
        SELECT DEPARTMENT, COUNT(*) AS headcount FROM WORKER GROUP BY DEPARTMENT;
        -- HR: 2, Admin: 5, Account: 1
 
 --> SUM() — 
 
-Use case: Calculate the company's total monthly salary expense.
+USE CASE: CALCULATE THE COMPANY'S TOTAL MONTHLY SALARY EXPENSE.
 
     SELECT SUM(SALARY) AS total_payroll FROM WORKER;
     -- Output: 2145000
 
 --> AVG() — 
 
-Use case: Find the average salary per department.
+USE CASE: FIND THE AVERAGE SALARY PER DEPARTMENT.
 
     SELECT DEPARTMENT, AVG(SALARY) AS avg_salary FROM WORKER GROUP BY DEPARTMENT;
     -- HR: 200000.00
 --> MIN() / MAX() — 
 
-Use case: Find the lowest and highest salaries in the table.
+USE CASE: FIND THE LOWEST AND HIGHEST SALARIES IN THE TABLE.
 
     SELECT MIN(SALARY) AS lowest, MAX(SALARY) AS highest FROM WORKER;
     -- Output: 75000 and 500000
@@ -1659,16 +1659,17 @@ Use case: Find the lowest and highest salaries in the table.
 
 
 
-# 2. Window (Analytic) Functions
+# 2. WINDOW (ANALYTIC) FUNCTIONS
 
 --> ROW_NUMBER() — 
 
-Use case: Assign a unique sequential ID to rows sorted by salary.
+USE CASE: ASSIGN A UNIQUE SEQUENTIAL ID TO ROWS SORTED BY SALARY.
 
     SELECT FIRST_NAME, SALARY, ROW_NUMBER() OVER(ORDER BY SALARY DESC) AS row_num FROM WORKER; 
     -- 1, 2, 3, 4...
 --> RANK() / DENSE_RANK() — 
-Use case: Rank salaries with ties (Amitabh and Vivek both earn 500000).
+
+USE CASE: RANK SALARIES WITH TIES (AMITABH AND VIVEK BOTH EARN 500000).
 
     SELECT FIRST_NAME, SALARY,
            RANK() OVER(ORDER BY SALARY DESC) AS rnk,            -- 1, 1, 3 (skips 2)
@@ -1676,7 +1677,7 @@ Use case: Rank salaries with ties (Amitabh and Vivek both earn 500000).
     FROM WORKER;
 --> LEAD() / LAG() — 
 
-Use case: Compare a worker's salary directly with the previous or next row.
+USE CASE: COMPARE A WORKER'S SALARY DIRECTLY WITH THE PREVIOUS OR NEXT ROW.
 
     SELECT FIRST_NAME, SALARY,
            LAG(SALARY) OVER(ORDER BY SALARY) AS prev_sal,  -- Salary of row above
@@ -1684,7 +1685,7 @@ Use case: Compare a worker's salary directly with the previous or next row.
     FROM WORKER;
 --> NTILE() — 
 
-Use case: Divide workers into 4 equal salary brackets (quartiles).
+USE CASE: DIVIDE WORKERS INTO 4 EQUAL SALARY BRACKETS (QUARTILES).
 
     SELECT FIRST_NAME, SALARY, NTILE(4) OVER(ORDER BY SALARY DESC) AS tier FROM WORKER;
     -- Assigns buckets 1 to 4
@@ -1693,38 +1694,38 @@ Use case: Divide workers into 4 equal salary brackets (quartiles).
 
 
 
-# 3. String (Character) Functions
+# 3. STRING (CHARACTER) FUNCTIONS
    
 --> CONCAT() / CONCAT_WS() — 
 
-Use case: Merge first and last names into a full name.
+USE CASE: MERGE FIRST AND LAST NAMES INTO A FULL NAME.
 
     SELECT CONCAT_WS(' ', FIRST_NAME, LAST_NAME) AS full_name FROM WORKER;
     -- Output: 'Monika Arora'
 --> SUBSTRING() / SUBSTR() — 
 
-Use case: Extract the first 3 letters of a name to build a user code.
+USE CASE: EXTRACT THE FIRST 3 LETTERS OF A NAME TO BUILD A USER CODE.
 
     SELECT SUBSTR(FIRST_NAME, 1, 3) AS short_code FROM WORKER; -- Output: 'Mon'
 --> UPPER() / LOWER() — 
 
-Use case: Standardize text casing for clean display or case-insensitive matching.
+USE CASE: STANDARDIZE TEXT CASING FOR CLEAN DISPLAY OR CASE-INSENSITIVE MATCHING.
 
     SELECT UPPER(FIRST_NAME), LOWER(DEPARTMENT) FROM WORKER; -- Output: 'MONIKA', 'hr'
 --> TRIM() / LTRIM() / RTRIM() — 
 
-Use case: Strip accidental extra spaces from imported text.
+USE CASE: STRIP ACCIDENTAL EXTRA SPACES FROM IMPORTED TEXT.
 
     SELECT TRIM('   Monika   ') AS clean_name;
     -- Output: 'Monika' (LTRIM/RTRIM strip left/right only)
 --> LENGTH() / LEN() — 
 
-Use case: Check character count (e.g., validating minimum password/code length; LEN() is SQL Server).
+USE CASE: CHECK CHARACTER COUNT (E.G., VALIDATING MINIMUM PASSWORD/CODE LENGTH; LEN() IS SQL SERVER).
 
     SELECT FIRST_NAME, LENGTH(FIRST_NAME) AS name_length FROM WORKER; -- 'Monika' -> 6
 --> REPLACE() — 
 
-Use case: Swap a specific word or character inside existing text.
+USE CASE: SWAP A SPECIFIC WORD OR CHARACTER INSIDE EXISTING TEXT.
 
     SELECT REPLACE(DEPARTMENT, 'Admin', 'Administration') FROM WORKER; -- 'Admin' -> 'Administration'
     ```[cite: 3]
@@ -1737,32 +1738,32 @@ Use case: Swap a specific word or character inside existing text.
 
 --> ROUND() — 
 
-Use case: Round decimal numbers (like monthly pay or tax) to 2 decimal places.
+USE CASE: ROUND DECIMAL NUMBERS (LIKE MONTHLY PAY OR TAX) TO 2 DECIMAL PLACES.
 
     SELECT ROUND(SALARY / 12, 2) AS monthly_pay FROM WORKER; -- 100000 / 12 -> 8333.33
 --> CEILING() / CEIL() — 
 
-Use case: Always round up to the next whole integer (e.g., billing hours or shipping boxes).
+USE CASE: ALWAYS ROUND UP TO THE NEXT WHOLE INTEGER (E.G., BILLING HOURS OR SHIPPING BOXES).
 
     SELECT CEIL(4.1) AS rounded_up; -- Output: 5
 --> FLOOR() — 
 
-Use case: Always round down to the nearest whole integer (e.g., completed years of service).
+USE CASE: ALWAYS ROUND DOWN TO THE NEAREST WHOLE INTEGER (E.G., COMPLETED YEARS OF SERVICE).
 
     SELECT FLOOR(4.9) AS rounded_down; -- Output: 4
 --> ABS() — 
 
-Use case: Get the positive difference between two numbers regardless of order.
+USE CASE: GET THE POSITIVE DIFFERENCE BETWEEN TWO NUMBERS REGARDLESS OF ORDER.
 
     SELECT ABS(75000 - 100000) AS salary_gap; -- Output: 25000
 --> POWER() / SQRT() — 
 
-Use case: Calculate exponents (compound growth) or square roots.
+USE CASE: CALCULATE EXPONENTS (COMPOUND GROWTH) OR SQUARE ROOTS.
 
     SELECT POWER(5, 2) AS squared, SQRT(25) AS square_root; -- Output: 25 and 5
 --> MOD() — 
 
-Use case: Find the remainder after division (useful for filtering odd vs. even IDs).
+USE CASE: FIND THE REMAINDER AFTER DIVISION (USEFUL FOR FILTERING ODD VS. EVEN IDs).
 
     SELECT WORKER_ID, MOD(WORKER_ID, 2) AS remainder FROM WORKER; -- 0 = even ID, 1 = odd ID
     ```[cite: 4]
@@ -1771,26 +1772,26 @@ Use case: Find the remainder after division (useful for filtering odd vs. even I
 
 
 
-# 5. Date and Time Functions
+# 5. DATE AND TIME FUNCTIONS
 
 --> NOW() / GETDATE() / SYSDATE — 
 
-Use case: Record the current timestamp when inserting a transaction (NOW() in MySQL, GETDATE() in SQL Server).
+USE CASE: RECORD THE CURRENT TIMESTAMP WHEN INSERTING A TRANSACTION (NOW() IN MYSQL, GETDATE() IN SQL SERVER).
 
     SELECT NOW() AS current_dt; -- Output: '2026-12-12 15:58:00'
 --> DATEADD() / ADDDATE() — 
 
-Use case: Calculate a future deadline, such as a 90-day probation end date (ADDDATE() in MySQL).
+USE CASE: CALCULATE A FUTURE DEADLINE, SUCH AS A 90-DAY PROBATION END DATE (ADDDATE() IN MYSQL).
 
     SELECT JOINING_DATE, ADDDATE(JOINING_DATE, INTERVAL 90 DAY) AS probation_end FROM WORKER;
 --> DATEDIFF() — 
 
-Use case: Count the exact number of days between two dates (e.g., tenure).
+USE CASE: COUNT THE EXACT NUMBER OF DAYS BETWEEN TWO DATES (E.G., TENURE).
 
     SELECT DATEDIFF('2016-02-20', '2014-02-20') AS days_elapsed; -- Output: 730
 --> EXTRACT() / DATEPART() — 
 
-Use case: Isolate just the year or month for yearly grouping (DATEPART() in SQL Server).
+USE CASE: ISOLATE JUST THE YEAR OR MONTH FOR YEARLY GROUPING (DATEPART() IN SQL SERVER).
 
     SELECT FIRST_NAME, EXTRACT(YEAR FROM JOINING_DATE) AS join_year FROM WORKER; -- Output: 2014
     ```[cite: 5]
@@ -1799,26 +1800,26 @@ Use case: Isolate just the year or month for yearly grouping (DATEPART() in SQL 
 
 
 
-# 6. Conversion and Conditional Functions
+# 6. CONVERSION AND CONDITIONAL FUNCTIONS
 
 --> CAST() / CONVERT() — 
 
-Use case: Change a value's data type (e.g., stripping the time off a DATETIME).
+USE CASE: CHANGE A VALUE'S DATA TYPE (E.G., STRIPPING THE TIME OFF A DATETIME).
 
     SELECT CAST(JOINING_DATE AS DATE) AS clean_date FROM WORKER; -- '2014-02-20 09:00:00' -> '2014-02-20'
 --> COALESCE() — 
 
-Use case: Replace NULL values with a safe default (e.g., 0 when an employee has no bonus).
+USE CASE: REPLACE NULL VALUES WITH A SAFE DEFAULT (E.G., 0 WHEN AN EMPLOYEE HAS NO BONUS).
 
     SELECT COALESCE(BONUS_AMMOUNT, 0) AS final_bonus FROM BONUS; -- Returns 0 if BONUS_AMMOUNT is NULL
 --> NULLIF() — 
 
-Use case: Prevent division-by-zero errors by turning 0 into NULL.
+USE CASE: PREVENT DIVISION-BY-ZERO ERRORS BY TURNING 0 INTO NULL.
 
     SELECT 5000 / NULLIF(0, 0) AS safe_division; -- Returns NULL instead of crashing
 --> CASE / IIF() — 
 
-Use case: Add IF-ELSE logic inside a query to label data (IIF() is SQL Server shorthand).
+USE CASE: ADD IF-ELSE LOGIC INSIDE A QUERY TO LABEL DATA (IIF() IS SQL SERVER SHORTHAND).
 
     SELECT FIRST_NAME, SALARY,
        CASE WHEN SALARY >= 300000 THEN 'Executive' ELSE 'Staff' END AS pay_band
