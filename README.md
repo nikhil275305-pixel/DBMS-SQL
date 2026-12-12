@@ -1720,53 +1720,106 @@ SQL functions are grouped into categories based on how they process data—rangi
 1. Aggregate Functions
 
 Aggregate functions compute a single summary value from a set of rows, often used alongside GROUP BY.
+
 • COUNT(). Returns the total number of rows or non-null values.
+
 • SUM(). Calculates the total sum of a numeric column.
+
 • AVG(). Returns the average value of a numeric group.
+
 • MIN() / MAX(). Finds the lowest or highest value in a set.
+
+
+
+
+
 
 2. Window (Analytic) Functions
 
 Window functions perform calculations across a set of table rows related to the current row without collapsing them into a single output row.
+
 • ROW_NUMBER(). Assigns a unique sequential integer to each row within a partition.
+
 • RANK() / DENSE_RANK(). Assigns a rank to each row based on order, either leaving gaps for ties (RANK) or keeping numbers consecutive (DENSE_RANK).
+
 • LEAD() / LAG(). Accesses data from a subsequent or preceding row without needing a self-join.
+
 • NTILE(). Distributes rows into a specified number of roughly equal buckets.
+
+
+
+
+
 
 3. String (Character) Functions
 
 String functions manipulate, format, and extract information from text data.
+
 • CONCAT() / CONCAT_WS(). Joins two or more strings together, optionally with a separator.
+
 • SUBSTRING() / SUBSTR(). Extracts a specific portion of a text string.
+
 • UPPER() / LOWER(). Converts all characters in a string to uppercase or lowercase.
+
 • TRIM() / LTRIM() / RTRIM(). Removes leading, trailing, or both types of whitespace from a string.
+
 • LENGTH() / LEN(). Returns the number of characters in a string.
+
 • REPLACE(). Swaps all occurrences of a specified substring with a new substring.
+
+
+
+
+
 
 4. Numeric (Math) Functions
 
 Numeric functions perform mathematical operations on numeric inputs and return numeric values.
+
 • ROUND(). Rounds a number to a specified number of decimal places.
+
 • CEILING() / CEIL(). Rounds a number up to the nearest integer.
+
 • FLOOR(). Rounds a number down to the nearest integer.
+
 • ABS(). Returns the absolute (positive) value of a number.
+
 • POWER() / SQRT(). Raises a number to a specified power or finds its square root.
+
 • MOD(). Returns the remainder of a division operation.
+
+
+
+
+
 
 5. Date and Time Functions
 
 Date functions retrieve, format, and calculate intervals between date and time values.
+
 • NOW() / GETDATE() / SYSDATE. Returns the current system date and time (syntax varies by database).
+
 • DATEADD() / ADDDATE(). Adds a specific time or date interval to a given date.
+
 • DATEDIFF(). Calculates the difference between two dates.
+
 • EXTRACT() / DATEPART(). Pulls out a single part of a date, such as the year, month, or day.
+
+
+
+
+
 
 6. Conversion and Conditional Functions
 
 These functions handle data type transformations and null/conditional logic.
+
 • CAST() / CONVERT(). Changes a value from one data type to another (e.g., text to integer).
+
 • COALESCE(). Evaluates arguments in order and returns the first non-null value.
+
 • NULLIF(). Returns NULL if two expressions are equal; otherwise, it returns the first expression.
+
 • CASE / IIF(). Evaluates conditions and returns a result when the first condition is met.
 
 
