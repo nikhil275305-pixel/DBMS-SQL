@@ -1617,6 +1617,25 @@ For deeper vendor-specific lists, consult the official[ Microsoft SQL Server Fun
 
 <img width="855" height="607" alt="image" src="https://github.com/user-attachments/assets/04f089e1-2664-4b19-8831-68a66cc5ff8a" />    
 
+
+# ----------UNDERSTING ALL FUNCTION WITHOUT TABLE------------
+
+
+<img width="697" height="783" alt="image" src="https://github.com/user-attachments/assets/ac1d247b-0e41-4184-a2cf-6256452a9a2a" />
+
+<img width="687" height="783" alt="image" src="https://github.com/user-attachments/assets/3e984888-1e6c-465a-a81d-140c64b2b0d8" />
+
+<img width="522" height="817" alt="image" src="https://github.com/user-attachments/assets/6cce521c-bc21-45a3-8128-02fcf1699db5" />
+
+<img width="521" height="763" alt="image" src="https://github.com/user-attachments/assets/1a4af833-2596-4259-89a0-aa4456630ffe" />
+
+<img width="510" height="587" alt="image" src="https://github.com/user-attachments/assets/b45760e4-f66b-4a1d-b68a-6a295724a459" />
+
+<img width="528" height="577" alt="image" src="https://github.com/user-attachments/assets/ed22fe59-c151-490b-b3e4-98b7c78b5a03" />
+
+
+
+
 # ----------UNDERSTING WITH GIVEN TABLE IN PICTURE------------
 
 
@@ -1625,6 +1644,7 @@ For deeper vendor-specific lists, consult the official[ Microsoft SQL Server Fun
 <img width="751" height="380" alt="image" src="https://github.com/user-attachments/assets/746fd4ba-42c2-4706-896c-e915c551a28f" />
 
 <img width="765" height="325" alt="image" src="https://github.com/user-attachments/assets/3207aaeb-116a-42f2-9ab8-0a56409561eb" />
+
 
 
 # 1. AGGREGATE FUNCTIONS
