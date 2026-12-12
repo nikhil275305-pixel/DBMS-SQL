@@ -1826,5 +1826,17 @@ These functions handle data type transformations and null/conditional logic.
 
 For deeper vendor-specific lists, consult the official Microsoft SQL Server Function Reference or the W3Schools SQL Function Guide.
 
+<img width="841" height="321" alt="image" src="https://github.com/user-attachments/assets/4a0a7c2a-2832-4060-b2ce-4472c44e8bca" />
+
+<img width="866" height="417" alt="image" src="https://github.com/user-attachments/assets/8fd5d53d-d397-4092-8f40-b2d272dcd56d" />
+
+<img width="860" height="468" alt="image" src="https://github.com/user-attachments/assets/5b9e8feb-01e7-458e-b712-3ac4c6ef326e" />
+
+<img width="845" height="411" alt="image" src="https://github.com/user-attachments/assets/029013b7-e0b9-4ecb-adbc-0326c1dcc6c1" />
+
+<img width="867" height="356" alt="image" src="https://github.com/user-attachments/assets/e2e20520-4d48-42a8-b6f3-7529be71a91d" />
+
+<img width="858" height="377" alt="image" src="https://github.com/user-attachments/assets/297319ea-f591-4f21-8776-154c556b3ce6" />
+
 <img width="855" height="607" alt="image" src="https://github.com/user-attachments/assets/04f089e1-2664-4b19-8831-68a66cc5ff8a" />
 
