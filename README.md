@@ -1616,8 +1616,17 @@ For deeper vendor-specific lists, consult the official[ Microsoft SQL Server Fun
 
 <img width="855" height="607" alt="image" src="https://github.com/user-attachments/assets/04f089e1-2664-4b19-8831-68a66cc5ff8a" />    
 
+# -----------------------------------------UNDERSTING WITH GIVEN TABLE IN PICTURE-----------------------------------------------------
 
-1. Aggregate Functions
+
+<img width="947" height="390" alt="image" src="https://github.com/user-attachments/assets/42804ee4-9277-471b-b396-c98c0dbaf346" />
+
+<img width="751" height="380" alt="image" src="https://github.com/user-attachments/assets/746fd4ba-42c2-4706-896c-e915c551a28f" />
+
+<img width="765" height="325" alt="image" src="https://github.com/user-attachments/assets/3207aaeb-116a-42f2-9ab8-0a56409561eb" />
+
+
+# 1. Aggregate Functions
    
 --> COUNT() — 
 
@@ -1650,7 +1659,7 @@ Use case: Find the lowest and highest salaries in the table.
 
 
 
-2. Window (Analytic) Functions
+# 2. Window (Analytic) Functions
 
 --> ROW_NUMBER() — 
 
@@ -1684,7 +1693,7 @@ Use case: Divide workers into 4 equal salary brackets (quartiles).
 
 
 
-3. String (Character) Functions
+# 3. String (Character) Functions
    
 --> CONCAT() / CONCAT_WS() — 
 
@@ -1724,7 +1733,7 @@ Use case: Swap a specific word or character inside existing text.
 
 
 
-4. Numeric (Math) Functions
+# 4. Numeric (Math) Functions
 
 --> ROUND() — 
 
@@ -1762,7 +1771,7 @@ Use case: Find the remainder after division (useful for filtering odd vs. even I
 
 
 
-5. Date and Time Functions
+# 5. Date and Time Functions
 
 --> NOW() / GETDATE() / SYSDATE — 
 
@@ -1790,7 +1799,7 @@ Use case: Isolate just the year or month for yearly grouping (DATEPART() in SQL 
 
 
 
-6. Conversion and Conditional Functions
+# 6. Conversion and Conditional Functions
 
 --> CAST() / CONVERT() — 
 
