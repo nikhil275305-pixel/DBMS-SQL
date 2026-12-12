@@ -1596,7 +1596,7 @@ client Table
     DROP VIEW IF EXISTS custom_view;
 
 
-# -------------------------------------------------------SQL FUNCTIONS-------------------------------------------------------------------
+# --------------------SQL FUNCTIONS-----------------------------
 
 SQL functions are grouped into categories based on how they process data—ranging from single-row scalar operations to multi-row aggregate and window calculations. Because there are hundreds of functions across different database engines (like MySQL, PostgreSQL, SQL Server, and Oracle), they are best understood by their core functional categories.
 
@@ -1616,7 +1616,7 @@ For deeper vendor-specific lists, consult the official[ Microsoft SQL Server Fun
 
 <img width="855" height="607" alt="image" src="https://github.com/user-attachments/assets/04f089e1-2664-4b19-8831-68a66cc5ff8a" />    
 
-# -----------------------------------------UNDERSTING WITH GIVEN TABLE IN PICTURE-----------------------------------------------------
+# --------------UNDERSTING WITH GIVEN TABLE IN PICTURE----------------------
 
 
 <img width="947" height="390" alt="image" src="https://github.com/user-attachments/assets/42804ee4-9277-471b-b396-c98c0dbaf346" />
