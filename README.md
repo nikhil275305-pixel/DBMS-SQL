@@ -456,7 +456,7 @@
     HAVING max(followers) > 200
     ORDER BY age;
 
-# ------------------------------------TABLE QUERIES-------------------------------------------
+# ---------------------TABLE QUERIES--------------------------
 
 
 //Q. --> UPDATE QUERY (TO UPDATE EXISTING ROWS IN A TABLE).   
@@ -628,7 +628,7 @@
     TRUNCATE TABLE user;
 
 
-# ----------------------------PRACTICE QUESTIONS--------------------------------
+# --------------------PRACTICE QUESTIONS----------------------
 
 // Q.1 --> 
 
@@ -828,7 +828,7 @@ Insert following data in the table :
 --------------------------------------------DBMS BY BABBAR------------------------------------------------
 
 
-# -----------------------------------------JOINS IN SQL-----------------------------------------------
+# ----------------------JOINS IN SQL--------------------------
 
 // Q. --> JOINS IN SQL { INNER JOIN, LEFT JOIN, RIGHT JOIN, FULL JOIN", SELF JOIN" }.    
 
@@ -1297,7 +1297,7 @@ Insert following data in the table :
     FROM employee e, project p 
     WHERE e.id=p.empID;
 
-# ------------------------------SET OPERATIONS----------------------------------
+# ----------------------SET OPERATIONS------------------------
 
 
 Q. --> SET OPERATIONS IN SQL { UNION, INTERSECT", MINUS" }.  
@@ -1515,7 +1515,7 @@ Q. --> SET OPERATIONS IN SQL { UNION, INTERSECT", MINUS" }.
 <img width="940" height="370" alt="image" src="https://github.com/user-attachments/assets/e92b4d66-d159-44ba-b2af-f792ddcb9370" />
 
 
-# ----------------------------------SUB QUERIES-------------------------------------------
+# ----------------------SUB QUERIES---------------------------
 
 employee Table
 
@@ -1571,7 +1571,7 @@ client Table
 <img width="932" height="276" alt="image" src="https://github.com/user-attachments/assets/7b6e0949-3b08-468f-b05b-272e10e59b40" />
 
 
-# -----------------------------VIEW IN SQL--------------------------------------
+# ----------------------VIEW IN SQL---------------------------
 
 //Q. --> CREATING A VIEW.
 
@@ -1831,7 +1831,7 @@ USE CASE: ADD IF-ELSE LOGIC INSIDE A QUERY TO LABEL DATA (IIF() IS SQL SERVER SH
 
 
 
-# -----------------------COMMON SQL QUERIS FOR INTERVIEWS (TOP 50 QUE + 1)-------------------------
+# ------COMMON SQL QUERIS FOR INTERVIEWS (TOP 50 QUE + 1)-----
 
 -----------------DATABASE NAME --> ORG-----------------
 
