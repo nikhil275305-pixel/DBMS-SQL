@@ -1617,6 +1617,126 @@ For deeper vendor-specific lists, consult the official[ Microsoft SQL Server Fun
 <img width="855" height="607" alt="image" src="https://github.com/user-attachments/assets/04f089e1-2664-4b19-8831-68a66cc5ff8a" />    
 
 
+1. Aggregate Functions
+   
+# COUNT() — Use case: Count how many employees work in each department.
+
+       SELECT DEPARTMENT, COUNT(*) AS headcount FROM WORKER GROUP BY DEPARTMENT;
+       -- HR: 2, Admin: 5, Account: 1
+
+# SUM() — Use case: Calculate the company's total monthly salary expense.
+    SELECT SUM(SALARY) AS total_payroll FROM WORKER;
+    -- Output: 2145000
+
+# AVG() — Use case: Find the average salary per department.
+    SELECT DEPARTMENT, AVG(SALARY) AS avg_salary FROM WORKER GROUP BY DEPARTMENT;
+    -- HR: 200000.00
+# MIN() / MAX() — Use case: Find the lowest and highest salaries in the table.
+    SELECT MIN(SALARY) AS lowest, MAX(SALARY) AS highest FROM WORKER;
+    -- Output: 75000 and 500000
+    ```[cite: 1]
+
+
+
+
+2. Window (Analytic) Functions
+
+# ROW_NUMBER() — Use case: Assign a unique sequential ID to rows sorted by salary.
+    SELECT FIRST_NAME, SALARY, ROW_NUMBER() OVER(ORDER BY SALARY DESC) AS row_num FROM WORKER; 
+    -- 1, 2, 3, 4...
+# RANK() / DENSE_RANK() — Use case: Rank salaries with ties (Amitabh and Vivek both earn 500000).
+    SELECT FIRST_NAME, SALARY,
+           RANK() OVER(ORDER BY SALARY DESC) AS rnk,            -- 1, 1, 3 (skips 2)
+           DENSE_RANK() OVER(ORDER BY SALARY DESC) AS dense_rnk -- 1, 1, 2 (no gap)
+    FROM WORKER;
+# LEAD() / LAG() — Use case: Compare a worker's salary directly with the previous or next row.
+    SELECT FIRST_NAME, SALARY,
+           LAG(SALARY) OVER(ORDER BY SALARY) AS prev_sal,  -- Salary of row above
+           LEAD(SALARY) OVER(ORDER BY SALARY) AS next_sal  -- Salary of row below
+    FROM WORKER;
+# NTILE() — Use case: Divide workers into 4 equal salary brackets (quartiles).
+    SELECT FIRST_NAME, SALARY, NTILE(4) OVER(ORDER BY SALARY DESC) AS tier FROM WORKER;
+    -- Assigns buckets 1 to 4
+    ```[cite: 2]
+
+
+
+
+3. String (Character) Functions
+   
+# CONCAT() / CONCAT_WS() — Use case: Merge first and last names into a full name.
+    SELECT CONCAT_WS(' ', FIRST_NAME, LAST_NAME) AS full_name FROM WORKER;
+    -- Output: 'Monika Arora'
+# SUBSTRING() / SUBSTR() — Use case: Extract the first 3 letters of a name to build a user code.
+    SELECT SUBSTR(FIRST_NAME, 1, 3) AS short_code FROM WORKER; -- Output: 'Mon'
+# UPPER() / LOWER() — Use case: Standardize text casing for clean display or case-insensitive matching.
+    SELECT UPPER(FIRST_NAME), LOWER(DEPARTMENT) FROM WORKER; -- Output: 'MONIKA', 'hr'
+# TRIM() / LTRIM() / RTRIM() — Use case: Strip accidental extra spaces from imported text.
+    SELECT TRIM('   Monika   ') AS clean_name;
+    -- Output: 'Monika' (LTRIM/RTRIM strip left/right only)
+# LENGTH() / LEN() — Use case: Check character count (e.g., validating minimum password/code length; LEN() is SQL Server).
+    SELECT FIRST_NAME, LENGTH(FIRST_NAME) AS name_length FROM WORKER; -- 'Monika' -> 6
+# REPLACE() — Use case: Swap a specific word or character inside existing text.
+    SELECT REPLACE(DEPARTMENT, 'Admin', 'Administration') FROM WORKER; -- 'Admin' -> 'Administration'
+    ```[cite: 3]
+
+
+
+
+
+4. Numeric (Math) Functions
+
+# ROUND() — Use case: Round decimal numbers (like monthly pay or tax) to 2 decimal places.
+    SELECT ROUND(SALARY / 12, 2) AS monthly_pay FROM WORKER; -- 100000 / 12 -> 8333.33
+# CEILING() / CEIL() — Use case: Always round up to the next whole integer (e.g., billing hours or shipping boxes).
+    SELECT CEIL(4.1) AS rounded_up; -- Output: 5
+# FLOOR() — Use case: Always round down to the nearest whole integer (e.g., completed years of service).
+    SELECT FLOOR(4.9) AS rounded_down; -- Output: 4
+# ABS() — Use case: Get the positive difference between two numbers regardless of order.
+    SELECT ABS(75000 - 100000) AS salary_gap; -- Output: 25000
+# POWER() / SQRT() — Use case: Calculate exponents (compound growth) or square roots.
+    SELECT POWER(5, 2) AS squared, SQRT(25) AS square_root; -- Output: 25 and 5
+# MOD() — Use case: Find the remainder after division (useful for filtering odd vs. even IDs).
+    SELECT WORKER_ID, MOD(WORKER_ID, 2) AS remainder FROM WORKER; -- 0 = even ID, 1 = odd ID
+    ```[cite: 4]
+
+
+
+
+
+5. Date and Time Functions
+
+# NOW() / GETDATE() / SYSDATE — Use case: Record the current timestamp when inserting a transaction (NOW() in MySQL, GETDATE() in SQL Server).
+    SELECT NOW() AS current_dt; -- Output: '2026-12-12 15:58:00'
+# DATEADD() / ADDDATE() — Use case: Calculate a future deadline, such as a 90-day probation end date (ADDDATE() in MySQL).
+    SELECT JOINING_DATE, ADDDATE(JOINING_DATE, INTERVAL 90 DAY) AS probation_end FROM WORKER;
+# DATEDIFF() — Use case: Count the exact number of days between two dates (e.g., tenure).
+    SELECT DATEDIFF('2016-02-20', '2014-02-20') AS days_elapsed; -- Output: 730
+# EXTRACT() / DATEPART() — Use case: Isolate just the year or month for yearly grouping (DATEPART() in SQL Server).
+    SELECT FIRST_NAME, EXTRACT(YEAR FROM JOINING_DATE) AS join_year FROM WORKER; -- Output: 2014
+    ```[cite: 5]
+
+
+
+
+
+6. Conversion and Conditional Functions
+
+# CAST() / CONVERT() — Use case: Change a value's data type (e.g., stripping the time off a DATETIME).
+    SELECT CAST(JOINING_DATE AS DATE) AS clean_date FROM WORKER; -- '2014-02-20 09:00:00' -> '2014-02-20'
+# COALESCE() — Use case: Replace NULL values with a safe default (e.g., 0 when an employee has no bonus).
+    SELECT COALESCE(BONUS_AMMOUNT, 0) AS final_bonus FROM BONUS; -- Returns 0 if BONUS_AMMOUNT is NULL
+# NULLIF() — Use case: Prevent division-by-zero errors by turning 0 into NULL.
+    SELECT 5000 / NULLIF(0, 0) AS safe_division; -- Returns NULL instead of crashing
+# CASE / IIF() — Use case: Add IF-ELSE logic inside a query to label data (IIF() is SQL Server shorthand).
+    SELECT FIRST_NAME, SALARY,
+       CASE WHEN SALARY >= 300000 THEN 'Executive' ELSE 'Staff' END AS pay_band
+    FROM WORKER;
+    ```[cite: 6]
+
+
+
+
 
 ---------------------------------------------COMMON SQL QUERIS FOR INTERVIEWS (TOP 50 QUE + 1)------------------------------------------------
 
