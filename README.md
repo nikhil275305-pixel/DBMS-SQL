@@ -1596,7 +1596,7 @@ client Table
     DROP VIEW IF EXISTS custom_view;
 
 
--------------------------------------------------------SQL FUNCTIONS-------------------------------------------------------------------
+#-------------------------------------------------------SQL FUNCTIONS-------------------------------------------------------------------
 
 SQL functions are grouped into categories based on how they process data—ranging from single-row scalar operations to multi-row aggregate and window calculations. Because there are hundreds of functions across different database engines (like MySQL, PostgreSQL, SQL Server, and Oracle), they are best understood by their core functional categories.
 
@@ -1619,7 +1619,8 @@ For deeper vendor-specific lists, consult the official[ Microsoft SQL Server Fun
 
 1. Aggregate Functions
    
-# COUNT() — Use case: Count how many employees work in each department.
+--> COUNT() — 
+Use case: Count how many employees work in each department.
 
        SELECT DEPARTMENT, COUNT(*) AS headcount FROM WORKER GROUP BY DEPARTMENT;
        -- HR: 2, Admin: 5, Account: 1
@@ -1686,7 +1687,8 @@ For deeper vendor-specific lists, consult the official[ Microsoft SQL Server Fun
 
 4. Numeric (Math) Functions
 
-# ROUND() — Use case: Round decimal numbers (like monthly pay or tax) to 2 decimal places.
+--> ROUND() — 
+Use case: Round decimal numbers (like monthly pay or tax) to 2 decimal places.
     SELECT ROUND(SALARY / 12, 2) AS monthly_pay FROM WORKER; -- 100000 / 12 -> 8333.33
 # CEILING() / CEIL() — Use case: Always round up to the next whole integer (e.g., billing hours or shipping boxes).
     SELECT CEIL(4.1) AS rounded_up; -- Output: 5
