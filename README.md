@@ -1866,43 +1866,122 @@ USE CASE: ADD IF-ELSE LOGIC INSIDE A QUERY TO LABEL DATA (IIF() IS SQL SERVER SH
 
 -- Q-1. Write an SQL query to fetch "FIRST_NAME" from Worker table using the alias name as <WORKER_NAME>.
 
+    SELECT FIRST_NAME AS WORKER_NAME FROM WORKER;
+
 -- Q-2. Write an SQL query to fetch "FIRST_NAME" from Worker table in upper case.
+
+    SELECT UPPER(FIRST_NAME) FROM WORKER;
+    -- or
+    SELECT UCASE(FIRST_NAME) FROM WORKER;
 
 -- Q-3. Write an SQL query to fetch unique values of DEPARTMENT from Worker table.
 
+    SELECT DISTINCT DEPARTMENT FROM WORKER;
+    -- using group by command
+    SELECT DEPARTMENT FROM WORKER
+    GROUP BY DEPARTMENT;
+
 -- Q-4. Write an SQL query to print the first three characters of FIRST_NAME from Worker table.
 
--- Q-5. Write an SQL query to find the position of the alphabet ('b') in the first name column 'Amitabh' from Worker table.
+    SELECT SUBSTR(FIRST_NAME,1,3) FROM WORKER;
+
+-- Q-5. Write an SQL query to find the position of the alphabet ('b') in the first name column 'Amitabh' from Worker table. 
+
+    SELECT INSTR(FIRST_NAME,'B') AS POSITION FROM WORKER 
+    WHERE FIRST_NAME = 'Amitabh';
 
 -- Q-6. Write an SQL query to print the FIRST_NAME from Worker table after removing white spaces from the right side.
 
+    SELECT RTRIM(FIRST_NAME) AS RTRIMED_FNAME FROM WORKER;
+
 -- Q-7. Write an SQL query to print the DEPARTMENT from Worker table after removing white spaces from the left side.
 
--- Q-8. Write an SQL query that fetches the unique values of DEPARTMENT from Worker table and prints its length. 
+    SELECT LTRIM(DEPARTMENT) AS LTRIM_DEPT FROM WORKER;
 
--- Q-9. Write an SQL query to print the FIRST_NAME from Worker table after replacing 'a' with
+-- Q-8. Write an SQL query that fetches the unique values of DEPARTMENT from Worker table and prints its length.
+
+    SELECT DISTINCT DEPARTMENT, LENGTH(DEPARTMENT) FROM WORKER;
+    -- or
+    SELECT DEPARTMENT, LENGTH(DEPARTMENT) FROM WORKER
+    GROUP BY DEPARTMENT;
+
+-- Q-9. Write an SQL query to print the FIRST_NAME from Worker table after replacing 'a' with 'A'.
+
+    SELECT REPLACE(FIRST_NAME,'a','A') FROM WORKER;
+    --or
+    SELECT REPLACE(FIRST_NAME,'a','A') AS F_NAME FROM WORKER;
 
 -- Q—10. Write an SQL query to print the FIRST_NAME and LAST_NAME from Worker table into a single column COMPLETE_NAME, space char should separate them.
 
--- Q-11. Write an SQL query to print alt Worker details from the Worker table order by FIRST NAME Ascending.
+    SELECT CONCAT_WS(' ',FIRST_NAME, LAST_NAME) AS COMPLETE_NAME 
+    FROM WORKER;
+    -- or
+    SELECT CONCAT(FIRST_NAME,' ',LAST_NAME) AS COMPLETE_NAME 
+    FROM WORKER;
+    
+-- Q-11. Write an SQL query to print all Worker details from the Worker table order by FIRST NAME Ascending.
+
+    SELECT * FROM WORKER ORDER BY FIRST_NAME;
+    -- or
+    SELECT * FROM WORKER ORDER BY FIRST_NAME ASC;
 
 -- Q-12. Write an SQL query to print all Worker details from the Worker table order by FIRST_NAME Ascending and DEPARTMENT Descending.
 
+    SELECT * FROM WORKER 
+    ORDER BY FIRST_NAME ASC, DEPARTMENT DESC;
+    -- or
+    SELECT * FROM WORKER 
+    ORDER BY FIRST_NAME, DEPARTMENT DESC;
+
 -- Q-13. Write an SQL query to print details for Workers with the first name as "Vipul" and "Satish" from Worker table.
+
+    SELECT * FROM WORKER
+    WHERE FIRST_NAME IN ('Vipul', 'Satish');
 
 -- Q-14. Write an SQL query to print details of workers excluding first names, "Vipul" and "Satish" from Worker table.
 
+    SELECT * FROM WORKER 
+    WHERE FIRST_NAME NOT IN ('Vipul', 'Satish');
+
 -- Q-15. Write an SQL query to print details of Workers with DEPARTMENT name as "Admin*".
+
+'*' --> MEANS ANY CHARACTER FOLLOW THIS (AFTER THIS ANY TYPE OF CARACHTER CAN EXISTS)
+
+    SELECT * FROM WORKER 
+    WHERE DEPARTMENT LIKE 'Admin%';
 
 -- Q-16. Write an SQL query to print details of the Workers whose FIRST_NAME contains 'a'.
 
+    SELECT * FROM WORKER
+    WHERE FIRST_NAME LIKE '%a%';
+
 -- Q-17. Write an SQL query to print details of the Workers whose FIRST_NAME ends with 'a'.
 
--- Q-18. Write an SQL query to print details of the Workers whose FIRST_NAME ends with 'h' and contains six alphabets
+    SELECT * FROM WORKER
+    WHERE FIRST_NAME LIKE '%a';
+
+-- Q-18. Write an SQL query to print details of the Workers whose FIRST_NAME ends with 'h' and contains six alphabets.
+
+    SELECT * FROM WORKER
+    WHERE FIRST_NAME LIKE '%h' AND LENGTH(FIRST_NAME) = 6;
+    -- or 
+    -- by preceding 5 underscore
+    SELECT * FROM WORKER
+    WHERE FIRST_NAME LIKE '_____h';
 
 -- Q-19. Write an SQL query to print details of the Workers whose SALARY lies between 100000 and 500000.
 
+    SELECT * FROM WORKER
+    WHERE SALARY BETWEEN 100000 AND 500000;
+
 -- Q-20. Write an SQL query to print details of the Workers who have joined in Feb'2014.
+
+    SELECT * FROM WORKER 
+    WHERE YEAR(JOINING_DATE) = 2014 AND MONTH(JOINING_DATE) = 02;
+
+    -- if exact date is known
+    SELECT * FROM WORKER 
+    WHERE DATE(JOINING_DATE) = '2014-02-20';
 
 -- Q-21. Write an SQL query to fetch the count of employees working in the department 'Admin'.
 
