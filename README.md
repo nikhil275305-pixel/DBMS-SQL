@@ -628,7 +628,7 @@
     TRUNCATE TABLE user;
 
 
-# --------------------PRACTICE QUESTIONS----------------------
+# ------------------PRACTICE QUESTIONS----------------------
 
 // Q.1 --> 
 
@@ -828,7 +828,7 @@ Insert following data in the table :
 --------------------------------------------DBMS BY BABBAR------------------------------------------------
 
 
-# ----------------------JOINS IN SQL--------------------------
+# ---------------------JOINS IN SQL--------------------------
 
 // Q. --> JOINS IN SQL { INNER JOIN, LEFT JOIN, RIGHT JOIN, FULL JOIN", SELF JOIN" }.    
 
@@ -1297,7 +1297,7 @@ Insert following data in the table :
     FROM employee e, project p 
     WHERE e.id=p.empID;
 
-# ----------------------SET OPERATIONS------------------------
+# --------------------SET OPERATIONS------------------------
 
 
 Q. --> SET OPERATIONS IN SQL { UNION, INTERSECT", MINUS" }.  
@@ -1515,7 +1515,7 @@ Q. --> SET OPERATIONS IN SQL { UNION, INTERSECT", MINUS" }.
 <img width="940" height="370" alt="image" src="https://github.com/user-attachments/assets/e92b4d66-d159-44ba-b2af-f792ddcb9370" />
 
 
-# ----------------------SUB QUERIES---------------------------
+# ---------------------SUB QUERIES---------------------------
 
 employee Table
 
@@ -1597,7 +1597,7 @@ client Table
     DROP VIEW IF EXISTS custom_view;
 
 
-# -----------------------------SQL FUNCTIONS-----------------------------
+# ---------------------SQL FUNCTIONS-------------------------
 
 SQL functions are grouped into categories based on how they process data—ranging from single-row scalar operations to multi-row aggregate and window calculations. Because there are hundreds of functions across different database engines (like MySQL, PostgreSQL, SQL Server, and Oracle), they are best understood by their core functional categories.
 
@@ -1618,7 +1618,7 @@ For deeper vendor-specific lists, consult the official[ Microsoft SQL Server Fun
 <img width="855" height="607" alt="image" src="https://github.com/user-attachments/assets/04f089e1-2664-4b19-8831-68a66cc5ff8a" />    
 
 
-# ----------UNDERSTING ALL FUNCTION WITHOUT TABLE------------
+# ------UNDERSTING ALL FUNCTION WITHOUT TABLE--------
 
 
 <img width="697" height="783" alt="image" src="https://github.com/user-attachments/assets/ac1d247b-0e41-4184-a2cf-6256452a9a2a" />
@@ -1636,7 +1636,7 @@ For deeper vendor-specific lists, consult the official[ Microsoft SQL Server Fun
 
 
 
-# ----------UNDERSTING WITH GIVEN TABLE IN PICTURE------------
+# ------UNDERSTING WITH GIVEN TABLE IN PICTURE--------
 
 
 <img width="947" height="390" alt="image" src="https://github.com/user-attachments/assets/42804ee4-9277-471b-b396-c98c0dbaf346" />
@@ -1851,7 +1851,7 @@ USE CASE: ADD IF-ELSE LOGIC INSIDE A QUERY TO LABEL DATA (IIF() IS SQL SERVER SH
 
 
 
-# ------COMMON SQL QUERIS FOR INTERVIEWS (TOP 50 QUE + 1)-----
+# ---COMMON SQL QUERIS FOR INTERVIEWS (TOP 50 QUE + 1)---
 
 -----------------DATABASE NAME --> ORG-----------------
 
