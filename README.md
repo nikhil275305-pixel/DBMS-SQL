@@ -1859,7 +1859,8 @@ USE CASE: ADD IF-ELSE LOGIC INSIDE A QUERY TO LABEL DATA (IIF() IS SQL SERVER SH
 
 <img width="751" height="380" alt="image" src="https://github.com/user-attachments/assets/746fd4ba-42c2-4706-896c-e915c551a28f" />
 
-<img width="765" height="325" alt="image" src="https://github.com/user-attachments/assets/3207aaeb-116a-42f2-9ab8-0a56409561eb" />
+<img width="670" height="382" alt="image" src="https://github.com/user-attachments/assets/85d717f2-1dc1-4491-bc9a-f6b326362f0b" />
+
 
 
 
@@ -2008,7 +2009,9 @@ USE CASE: ADD IF-ELSE LOGIC INSIDE A QUERY TO LABEL DATA (IIF() IS SQL SERVER SH
 
 <img width="947" height="516" alt="image" src="https://github.com/user-attachments/assets/38d54e3c-7cc2-4d04-a00e-80ba4f2fe516" />
 
-<img width="670" height="382" alt="image" src="https://github.com/user-attachments/assets/92b8bba2-0ebd-40e9-9ae2-4ca5a3c11704" />
+<img width="933" height="418" alt="Screenshot 2026-12-14 164204" src="https://github.com/user-attachments/assets/27229a35-1814-42bc-bf8a-90bddd9c57c7" />
+
+
 
 
 
