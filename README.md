@@ -1642,7 +1642,8 @@ For deeper vendor-specific lists, consult the official[ Microsoft SQL Server Fun
 
 <img width="751" height="380" alt="image" src="https://github.com/user-attachments/assets/746fd4ba-42c2-4706-896c-e915c551a28f" />
 
-<img width="765" height="325" alt="image" src="https://github.com/user-attachments/assets/3207aaeb-116a-42f2-9ab8-0a56409561eb" />
+<img width="670" height="382" alt="image" src="https://github.com/user-attachments/assets/3ceb6435-0340-46cf-93a0-ba873c0bbd8b" />
+
 
 
 
@@ -2007,7 +2008,8 @@ USE CASE: ADD IF-ELSE LOGIC INSIDE A QUERY TO LABEL DATA (IIF() IS SQL SERVER SH
 
 <img width="947" height="516" alt="image" src="https://github.com/user-attachments/assets/38d54e3c-7cc2-4d04-a00e-80ba4f2fe516" />
 
-<img width="933" height="418" alt="image" src="https://github.com/user-attachments/assets/3c3c9a1f-99ec-4ac4-b9a1-3754fd12d8db" />
+<img width="670" height="382" alt="image" src="https://github.com/user-attachments/assets/92b8bba2-0ebd-40e9-9ae2-4ca5a3c11704" />
+
 
 
 -- Q-24. Write an SQL query to print details of the Workers who are also Managers.
