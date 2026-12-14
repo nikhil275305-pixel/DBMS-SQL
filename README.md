@@ -1602,11 +1602,17 @@ client Table
 SQL functions are grouped into categories based on how they process data—ranging from single-row scalar operations to multi-row aggregate and window calculations. Because there are hundreds of functions across different database engines (like MySQL, PostgreSQL, SQL Server, and Oracle), they are best understood by their core functional categories.
 
 <img width="841" height="321" alt="image" src="https://github.com/user-attachments/assets/4a0a7c2a-2832-4060-b2ce-4472c44e8bca" />
+
 <img width="866" height="417" alt="image" src="https://github.com/user-attachments/assets/8fd5d53d-d397-4092-8f40-b2d272dcd56d" />
+
 <img width="860" height="468" alt="image" src="https://github.com/user-attachments/assets/5b9e8feb-01e7-458e-b712-3ac4c6ef326e" />
+
 <img width="845" height="411" alt="image" src="https://github.com/user-attachments/assets/029013b7-e0b9-4ecb-adbc-0326c1dcc6c1" />
+
 <img width="867" height="356" alt="image" src="https://github.com/user-attachments/assets/e2e20520-4d48-42a8-b6f3-7529be71a91d" />
+
 <img width="858" height="377" alt="image" src="https://github.com/user-attachments/assets/297319ea-f591-4f21-8776-154c556b3ce6" />
+
 
 For deeper vendor-specific lists, consult the official[ Microsoft SQL Server Function Reference](https://learn.microsoft.com/en-us/sql/t-sql/functions/functions?view=sql-server-ver17) or the [W3Schools SQL Function Guide](https://www.w3schools.com/sql/sql_ref_sqlserver.asp).
 
@@ -1617,13 +1623,16 @@ For deeper vendor-specific lists, consult the official[ Microsoft SQL Server Fun
 
 
 <img width="697" height="783" alt="image" src="https://github.com/user-attachments/assets/ac1d247b-0e41-4184-a2cf-6256452a9a2a" />
+
 <img width="687" height="783" alt="image" src="https://github.com/user-attachments/assets/3e984888-1e6c-465a-a81d-140c64b2b0d8" />
+
 <img width="522" height="817" alt="image" src="https://github.com/user-attachments/assets/6cce521c-bc21-45a3-8128-02fcf1699db5" />
+
 <img width="521" height="763" alt="image" src="https://github.com/user-attachments/assets/1a4af833-2596-4259-89a0-aa4456630ffe" />
+
 <img width="510" height="587" alt="image" src="https://github.com/user-attachments/assets/b45760e4-f66b-4a1d-b68a-6a295724a459" />
+
 <img width="528" height="577" alt="image" src="https://github.com/user-attachments/assets/ed22fe59-c151-490b-b3e4-98b7c78b5a03" />
-
-
 
 
 # ------UNDERSTING WITH GIVEN TABLE IN PICTURE--------
