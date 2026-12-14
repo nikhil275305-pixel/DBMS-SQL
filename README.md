@@ -1984,13 +1984,47 @@ USE CASE: ADD IF-ELSE LOGIC INSIDE A QUERY TO LABEL DATA (IIF() IS SQL SERVER SH
 
 -- Q-21. Write an SQL query to fetch the count of employees working in the department 'Admin'.
 
+    SELECT DEPARTMENT,COUNT(*) AS EMPLOYEE_COUNT 
+    FROM WORKER
+    WHERE DEPARTMENT = 'Admin';
+
+
 -- Q-22. Write an SQL query to fetch worker full names with salaries >= 50000 and <= 100000.
+
+    SELECT CONCAT_WS(' ',FIRST_NAME, LAST_NAME) AS FULL_NAME, SALARY  
+    FROM WORKER
+    WHERE SALARY BETWEEN 50000 AND 100000;
 
 -- Q-23. Write an SQL query to fetch the no. of workers for each department in the descending order.
 
+    -- faced problem while solving
+    SELECT DISTINCT DEPARTMENT, COUNT(WORKER_ID) AS NO_OF_WORKER 
+    FROM WORKER
+    GROUP BY DEPARTMENT
+    ORDER BY NO_OF_WORKER;
+
+<img width="937" height="701" alt="image" src="https://github.com/user-attachments/assets/e0186eac-b3c9-4a8b-90d7-9d9dd97bef60" />
+
+<img width="947" height="516" alt="image" src="https://github.com/user-attachments/assets/38d54e3c-7cc2-4d04-a00e-80ba4f2fe516" />
+
+<img width="933" height="418" alt="image" src="https://github.com/user-attachments/assets/3c3c9a1f-99ec-4ac4-b9a1-3754fd12d8db" />
+
+
 -- Q-24. Write an SQL query to print details of the Workers who are also Managers.
 
+    -- first time didn't understand that here I hava to 
+    -- apply INNER JOIN
+    SELECT W.*, T.WORKER_TITLE FROM WORKER W
+    INNER JOIN TITLE T 
+    WHERE W.WORKER_ID = T.WORKER_REF_ID 
+    AND T.WORKER_TITLE = 'Manager';
+
 -- Q-25. Write an SQL query to fetch number (more than 1) of same titles in the ORG of different types.
+
+    SELECT WORKER_TITLE,COUNT(WORKER_TITLE) AS COUNT 
+    FROM TITLE
+    GROUP BY  WORKER_TITLE
+    HAVING COUNT > 1;
 
 -- Q-26. Write an SQL query to show only odd rows from a table.
 
