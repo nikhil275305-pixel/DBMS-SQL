@@ -2033,23 +2033,87 @@ USE CASE: ADD IF-ELSE LOGIC INSIDE A QUERY TO LABEL DATA (IIF() IS SQL SERVER SH
 
 -- Q-26. Write an SQL query to show only odd rows from a table.
 
+    SELECT * FROM WORKER   
+    WHERE MOD(WORKER_ID,2) != 0;
+    -- or
+    SELECT * FROM WORKER   
+    WHERE MOD(WORKER_ID,2) <> 0;
+
 -- Q-27. Write an SQL query to show only even rows from a table.
+
+    SELECT * FROM WORKER   
+    WHERE MOD(WORKER_ID,2) = 0;
 
 -- Q-28. Write an SQL query to clone a new table from another table.
 
+    #USING BOTH QUERIES WE CAN CLONE A TABLE 
+    
+    -- to create clone table without data means only shema
+    CREATE TABLE WORKER_CLONE LIKE WORKER;
+    -- to insert all data of worker table int worker_clone 
+    INSERT INTO WORKER_CLONE SELECT * FROM WORKER;
+
 -- Q-29. Write an SQL query to fetch intersecting records of two tables.
+
+    #intersect,union and minus
+    #used for only those tables 
+    #who has common attributes
+    -- intersect
+    SELECT W.* FROM WORKER W
+    INNER JOIN WORKER_CLONE
+    USING (WORKER_ID);
 
 -- Q-30. Write an SQL query to show records from one table that another table does not have.
 
+    -- minus
+    SELECT W.* FROM WORKER W
+    LEFT JOIN WORKER_CLONE WC
+    USING (WORKER_ID) 
+    WHERE WC.WORKER_ID IS NULL;
+
 -- Q-31. Write an SQL query to show the current date and time.
+
+    -- only for current date
+    SELECT curDATE();
+    -- for current date & time
+    SELECT NOW();
 
 -- Q-32. Write an SQL query to show the top n (say 5) records of a table order by descending salary.
 
+    SELECT * FROM WORKER
+    ORDER BY SALARY DESC LIMIT 5;
+
 -- Q-33. Write an SQL query to determine the nth (say n=5) highest salary from a table.
+
+    -- you can also do it by co-related sub query
+    SELECT * FROM WORKER
+    ORDER BY SALARY DESC LIMIT 4,1;
 
 -- Q-34. Write an SQL query to determine the 5th highest salary without using LIMIT keyword.
 
+    -- co-related sub query
+    SELECT * FROM WORKER W1
+    WHERE 5 = ( SELECT COUNT(SALARY) FROM WORKER W2
+    WHERE W2.SALARY >= W1.SALARY );
+    -- or
+    SELECT * FROM WORKER w1
+    WHERE 5 = ( SELECT COUNT(w2.SALARY) FROM WORKER w2
+    WHERE w2.SALARY >= w1.SALARY );
+    -- or
+    -- this is better one may be
+    SELECT * FROM WORKER w1
+    WHERE 4 = ( SELECT COUNT(DISTINCT w2.SALARY) FROM WORKER w2
+    WHERE w2.SALARY >= w1.SALARY );
+
 -- Q-35. Write an SQL query to fetch the list of employees with the same salary.
+
+    -- co-related sub query
+    SELECT * FROM WORKER w1
+    WHERE 1 < ( SELECT COUNT(SALARY) FROM WORKER W2 #u can use COUNT(w2.SALARY)
+    WHERE w2.SALARY = w1.SALARY );
+    -- or
+    SELECT w1.* FROM WORKER w1, WORKER w2
+    WHERE w2.SALARY = w1.SALARY AND w1.WORKER_ID != w2.WORKER_ID;
 
 -- Q-36. Write an SQL query to show the second highest salary from a table.
 
