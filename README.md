@@ -2033,6 +2033,7 @@ USE CASE: ADD IF-ELSE LOGIC INSIDE A QUERY TO LABEL DATA (IIF() IS SQL SERVER SH
 
 -- Q-26. Write an SQL query to show only odd rows from a table.
 
+    -- only odd rows
     SELECT * FROM WORKER   
     WHERE MOD(WORKER_ID,2) != 0;
     -- or
@@ -2073,25 +2074,27 @@ USE CASE: ADD IF-ELSE LOGIC INSIDE A QUERY TO LABEL DATA (IIF() IS SQL SERVER SH
 
 -- Q-31. Write an SQL query to show the current date and time.
 
-    -- only for current date
+    -- current date ( only )
     SELECT curDATE();
     -- for current date & time
     SELECT NOW();
 
 -- Q-32. Write an SQL query to show the top n (say 5) records of a table order by descending salary.
 
+    -- top n highest salary 
     SELECT * FROM WORKER
     ORDER BY SALARY DESC LIMIT 5;
 
 -- Q-33. Write an SQL query to determine the nth (say n=5) highest salary from a table.
 
+    -- n_th highest salary 
     -- you can also do it by co-related sub query
     SELECT * FROM WORKER
     ORDER BY SALARY DESC LIMIT 4,1;
 
 -- Q-34. Write an SQL query to determine the 5th highest salary without using LIMIT keyword.
 
-    -- co-related sub query
+    -- n_th highest salary ( co-related sub query )
     SELECT * FROM WORKER W1
     WHERE 5 = ( SELECT COUNT(SALARY) FROM WORKER W2
     WHERE W2.SALARY >= W1.SALARY );
@@ -2107,9 +2110,9 @@ USE CASE: ADD IF-ELSE LOGIC INSIDE A QUERY TO LABEL DATA (IIF() IS SQL SERVER SH
 
 -- Q-35. Write an SQL query to fetch the list of employees with the same salary.
 
-    -- co-related sub query
+    -- equal salary ( co-related sub query)
     SELECT * FROM WORKER w1
-    WHERE 1 < ( SELECT COUNT(SALARY) FROM WORKER W2 -- u can use COUNT(w2.SALARY)
+    WHERE 1 < ( SELECT COUNT(SALARY) FROM WORKER W2 #u can use COUNT(w2.SALARY)
     WHERE w2.SALARY = w1.SALARY );
     -- or
     SELECT w1.* FROM WORKER w1, WORKER w2
@@ -2117,13 +2120,41 @@ USE CASE: ADD IF-ELSE LOGIC INSIDE A QUERY TO LABEL DATA (IIF() IS SQL SERVER SH
 
 -- Q-36. Write an SQL query to show the second highest salary from a table.
 
+    -- n_th highest salary ( co-related sub query )
+    SELECT MAX(SALARY) AS 2ND_HIGHEST_SALARY 
+    FROM WORKER
+    WHERE SALARY NOT IN (SELECT MAX(SALARY) 
+    FROM WORKER);
+
 -- Q-37. Write an SQL query to show one row twice in results from a table.
+
+    -- to single row twice
+    SELECT * FROM WORKER
+    UNION ALL
+    SELECT * FROM WORKER ORDER BY WORKER_ID;
 
 -- Q-38. Write an SQL query to list worker_id who does not get bonus.
 
+    SELECT w.WORKER_ID FROM WORKER w
+    LEFT JOIN BONUS b
+    ON w.WORKER_ID = b.WORKER_REF_ID
+    WHERE b.WORKER_REF_ID IS NULL;
+    
+    -- or (by sub query )
+    SELECT WORKER_ID FROM WORKER WHERE WORKER_ID 
+    NOT IN (SELECT WORKER_REF_ID FROM BONUS);
+
 -- Q-39. Write an SQL query to fetch the first 50% records from a table.
 
+    SELECT * FROM WORKER 
+    WHERE WORKER_ID <= ( SELECT COUNT(WORKER_ID)/2 
+    FROM WORKER );
+
 -- Q-40. Write an SQL query to fetch the departments that have less than 4 people in it.
+
+    -- struggled to solve this
+    SELECT DEPARTMENT, COUNT(DEPARTMENT) AS depCOUNT 
+    FROM WORKER GROUP BY DEPARTMENT HAVING depCOUNT < 4;
 
 -- Q-41. Write an SQL query to show all departments along with the number of people in there.
 
